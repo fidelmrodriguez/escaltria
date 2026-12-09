@@ -17,6 +17,9 @@ public interface TimeRepository extends JpaRepository<TimeEntity, Long> {
     @EntityGraph(attributePaths = {"composicao", "composicao.integrante"})
     List<TimeEntity> findAllByOrderByDataAsc();
 
+    @EntityGraph(attributePaths = {"composicao", "composicao.integrante"})
+    java.util.Optional<TimeEntity> findById(Long id);
+
     /** Consulta de existência destinada à validação do cadastro de uma escalação. */
     boolean existsByData(LocalDate data);
 }

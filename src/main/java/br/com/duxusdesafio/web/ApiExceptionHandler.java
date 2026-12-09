@@ -54,6 +54,19 @@ public class ApiExceptionHandler {
                 "Recurso não encontrado", excecao.getMessage());
     }
 
+    @ExceptionHandler(br.com.duxusdesafio.service.exception.EscalacaoConflitoException.class)
+    public ProblemDetail conflito(br.com.duxusdesafio.service.exception.EscalacaoConflitoException excecao) {
+        return problema(HttpStatus.CONFLICT, "ESCALACAO_CONFLITO", "Data ocupada", excecao.getMessage());
+    }
+
+    @ExceptionHandler(br.com.duxusdesafio.service.exception.IntegrantesNaoEncontradosException.class)
+    public ProblemDetail integrantesAusentes(br.com.duxusdesafio.service.exception.IntegrantesNaoEncontradosException excecao) {
+        var resposta = problema(HttpStatus.UNPROCESSABLE_ENTITY, "INTEGRANTES_NAO_ENCONTRADOS",
+                "Integrantes não encontrados", excecao.getMessage());
+        resposta.setProperty("ids", excecao.getIds());
+        return resposta;
+    }
+
     private static ProblemDetail problema(HttpStatus status, String codigo, String titulo, String detalhe) {
         var problema = ProblemDetail.forStatusAndDetail(status, detalhe);
         problema.setTitle(titulo);

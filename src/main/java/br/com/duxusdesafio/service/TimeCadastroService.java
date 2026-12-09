@@ -79,6 +79,11 @@ public class TimeCadastroService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public java.util.Optional<EscalacaoRegistrada> buscar(long id) {
+        return timeRepository.findById(id).map(TimeCadastroService::converter);
+    }
+
     private static void validarIds(List<Long> ids) {
         if (ids == null || ids.isEmpty()) {
             throw new IllegalArgumentException("Selecione pelo menos um integrante.");

@@ -86,3 +86,17 @@ com serviços simulados pelo Mockito; exercitam serialização, validação,
 códigos de status e localização do recurso cadastrado. Os testes do serviço
 verificam o mapeamento e o acesso ao repositório. A suíte completa também
 inclui os testes de integração da persistência com HSQLDB.
+
+## Times
+
+| Método | Caminho | Resultado |
+| --- | --- | --- |
+| POST | /api/v1/times | 201, escalação e Location |
+| GET | /api/v1/times | 200, lista por data crescente |
+| GET | /api/v1/times/{id} | 200 ou 404 |
+
+Cadastro: `{"clube":"Azul","data":"2026-03-01","idsIntegrantes":[1,2]}`.
+Clube obrigatório (até 120 caracteres após normalização), data ISO e lista não vazia de IDs positivos e distintos.
+Resposta: `{"id":1,"clube":"Azul","data":"2026-03-01","integrantes":[{"id":1,"nome":"Ana","funcao":"Ataque"}]}` (exemplo com um integrante).
+Data ocupada retorna 409 `ESCALACAO_CONFLITO`; IDs inexistentes retornam 422 `INTEGRANTES_NAO_ENCONTRADOS` com `ids`.
+IDs duplicados retornam 400 `PARAMETRO_INVALIDO`. A criação é atômica.
