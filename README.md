@@ -156,3 +156,23 @@ O mais importante é a tela estar funcional, a beleza não será avaliada.
 ## Implementação — Escaltria
 
 - [Regras de negócio e decisões de modelagem](docs/regras-de-negocio.md)
+
+### Base de execução
+
+- Java 21 (JDK).
+- Maven 3.9.9 via Maven Wrapper.
+- Spring Boot 4.0.10.
+- PostgreSQL para execução da aplicação; HSQLDB em memória somente para os testes.
+
+Para verificar a instalação e executar toda a suíte de testes, na raiz do projeto:
+
+```powershell
+java -version
+.\mvnw.cmd clean test
+```
+
+Em Linux/macOS, utilize `bash mvnw clean test`.
+
+A configuração de execução lê `DB_URL`, `DB_USER` e `DB_PASSWORD` do ambiente.
+O banco PostgreSQL será preparado na etapa de persistência; não é necessário para executar
+os testes atuais. O Hibernate não altera automaticamente o esquema de produção.
