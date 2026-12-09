@@ -42,6 +42,12 @@ public class ApiExceptionHandler {
                 "Parâmetro inválido", "Formato inválido para o parâmetro " + excecao.getName() + ".");
     }
 
+    @ExceptionHandler(org.springframework.web.bind.MissingServletRequestParameterException.class)
+    public ProblemDetail parametroAusente(org.springframework.web.bind.MissingServletRequestParameterException excecao) {
+        return problema(HttpStatus.BAD_REQUEST, "PARAMETRO_INVALIDO", "Parâmetro inválido",
+                "Informe o parâmetro " + excecao.getParameterName() + ".");
+    }
+
     @ExceptionHandler(ParametroInvalidoException.class)
     public ProblemDetail parametroInvalido(ParametroInvalidoException excecao) {
         return problema(HttpStatus.BAD_REQUEST, "PARAMETRO_INVALIDO",
@@ -61,7 +67,7 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(br.com.duxusdesafio.service.exception.IntegrantesNaoEncontradosException.class)
     public ProblemDetail integrantesAusentes(br.com.duxusdesafio.service.exception.IntegrantesNaoEncontradosException excecao) {
-        var resposta = problema(HttpStatus.UNPROCESSABLE_ENTITY, "INTEGRANTES_NAO_ENCONTRADOS",
+        var resposta = problema(HttpStatus.UNPROCESSABLE_CONTENT, "INTEGRANTES_NAO_ENCONTRADOS",
                 "Integrantes não encontrados", excecao.getMessage());
         resposta.setProperty("ids", excecao.getIds());
         return resposta;

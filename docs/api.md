@@ -100,3 +100,26 @@ Clube obrigatório (até 120 caracteres após normalização), data ISO e lista 
 Resposta: `{"id":1,"clube":"Azul","data":"2026-03-01","integrantes":[{"id":1,"nome":"Ana","funcao":"Ataque"}]}` (exemplo com um integrante).
 Data ocupada retorna 409 `ESCALACAO_CONFLITO`; IDs inexistentes retornam 422 `INTEGRANTES_NAO_ENCONTRADOS` com `ids`.
 IDs duplicados retornam 400 `PARAMETRO_INVALIDO`. A criação é atômica.
+
+
+## Consultas estatísticas
+
+Todos os caminhos abaixo usam GET e o prefixo `/api/v1/consultas`.
+
+| Caminho | Resposta 200 (exemplo) |
+| --- | --- |
+| /time-da-data?data=2026-03-01 | {"data":"2026-03-01","clube":"Azul","integrantes":[{"id":1,"nome":"Ana","funcao":"Ataque"}]} |
+| /integrante-mais-usado | {"id":1,"nome":"Ana","funcao":"Ataque"} |
+| /integrantes-do-time-mais-recorrente | ["Ana","Bia"] |
+| /funcao-mais-recorrente | {"Função":"Ataque"} |
+| /clube-mais-recorrente | {"clube":"Azul"} |
+| /contagem-de-clubes | {"Azul":2} |
+| /contagem-por-funcao | {"Ataque":3} |
+
+Exceto a consulta por data exata (parâmetro `data` obrigatório), todas aceitam
+`dataInicial` e `dataFinal` opcionais e inclusivos, no formato ISO AAAA-MM-DD.
+Intervalos invertidos e datas inválidas retornam 400 `PARAMETRO_INVALIDO`.
+Resultados singulares inexistentes retornam 404; a composição vazia retorna `[]`
+e contagens vazias retornam `{}`. Cada requisição válida carrega o histórico uma
+vez por meio de HistoricoEscalacoes e delega o cálculo ao ApiService em Java.
+Os testes HTTP usam o ApiService real e simulam somente o carregamento do histórico.
