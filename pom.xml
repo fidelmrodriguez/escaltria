@@ -71,6 +71,14 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- Interface local da documentação OpenAPI, sem CDN ou serviço externo. -->
+		<dependency>
+			<groupId>org.webjars</groupId>
+			<artifactId>swagger-ui</artifactId>
+			<version>5.36.0</version>
+			<scope>runtime</scope>
+		</dependency>
+
 		<!-- Banco embarcado exclusivo dos testes de contexto. -->
 		<dependency>
 			<groupId>org.hsqldb</groupId>

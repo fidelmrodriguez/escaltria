@@ -1,0 +1,932 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Escaltria API",
+    "version": "1.0.0",
+    "description": "Cadastro de integrantes, montagem de escalações e sete consultas estatísticas processadas em Java. Datas no formato AAAA-MM-DD. Erros previstos usam Problem Details (RFC 9457)."
+  },
+  "servers": [
+    {
+      "url": ".",
+      "description": "Instância que serve este contrato"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Integrantes"
+    },
+    {
+      "name": "Times"
+    },
+    {
+      "name": "Consultas"
+    }
+  ],
+  "paths": {
+    "/api/v1/integrantes": {
+      "get": {
+        "tags": [
+          "Integrantes"
+        ],
+        "operationId": "listarIntegrantes",
+        "summary": "Listar integrantes",
+        "description": "Ordenação por nome e ID.",
+        "responses": {
+          "200": {
+            "description": "Lista; vazia quando não há registros.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IntegranteResponse"
+                  }
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "nome": "Ana",
+                    "funcao": "Ataque"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Integrantes"
+        ],
+        "operationId": "cadastrarIntegrante",
+        "summary": "Cadastrar integrante",
+        "description": "Homônimos são permitidos.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntegranteRequest"
+              },
+              "example": {
+                "nome": "Ana",
+                "funcao": "Ataque"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Recurso cadastrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegranteResponse"
+                },
+                "example": {
+                  "id": 1,
+                  "nome": "Ana",
+                  "funcao": "Ataque"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URI do recurso criado, respeitando o contexto de implantação.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "/api/v1/integrantes/1"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RequisicaoInvalida"
+          }
+        }
+      }
+    },
+    "/api/v1/integrantes/{id}": {
+      "get": {
+        "tags": [
+          "Integrantes"
+        ],
+        "operationId": "buscarIntegrante",
+        "summary": "Buscar integrante pelo ID",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recurso encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegranteResponse"
+                },
+                "example": {
+                  "id": 1,
+                  "nome": "Ana",
+                  "funcao": "Ataque"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          },
+          "404": {
+            "$ref": "#/components/responses/NaoEncontrado"
+          }
+        }
+      }
+    },
+    "/api/v1/times": {
+      "get": {
+        "tags": [
+          "Times"
+        ],
+        "operationId": "listarTimes",
+        "summary": "Listar times",
+        "description": "Ordenação por data crescente.",
+        "responses": {
+          "200": {
+            "description": "Lista; vazia quando não há registros.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TimeResponse"
+                  }
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "clube": "Azul",
+                    "data": "2026-03-01",
+                    "integrantes": [
+                      {
+                        "id": 1,
+                        "nome": "Ana",
+                        "funcao": "Ataque"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Times"
+        ],
+        "operationId": "cadastrarTime",
+        "summary": "Cadastrar time",
+        "description": "A data é única. IDs devem ser positivos, distintos e existentes. A gravação é atômica.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimeRequest"
+              },
+              "example": {
+                "clube": "Azul",
+                "data": "2026-03-01",
+                "idsIntegrantes": [
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Recurso cadastrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeResponse"
+                },
+                "example": {
+                  "id": 1,
+                  "clube": "Azul",
+                  "data": "2026-03-01",
+                  "integrantes": [
+                    {
+                      "id": 1,
+                      "nome": "Ana",
+                      "funcao": "Ataque"
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "URI do recurso criado, respeitando o contexto de implantação.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "/api/v1/times/1"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RequisicaoInvalida"
+          },
+          "409": {
+            "$ref": "#/components/responses/DataOcupada"
+          },
+          "422": {
+            "$ref": "#/components/responses/IntegrantesAusentes"
+          }
+        }
+      }
+    },
+    "/api/v1/times/{id}": {
+      "get": {
+        "tags": [
+          "Times"
+        ],
+        "operationId": "buscarTime",
+        "summary": "Buscar time pelo ID",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recurso encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeResponse"
+                },
+                "example": {
+                  "id": 1,
+                  "clube": "Azul",
+                  "data": "2026-03-01",
+                  "integrantes": [
+                    {
+                      "id": 1,
+                      "nome": "Ana",
+                      "funcao": "Ataque"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          },
+          "404": {
+            "$ref": "#/components/responses/NaoEncontrado"
+          }
+        }
+      }
+    },
+    "/api/v1/consultas/time-da-data": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "operationId": "timeDaData",
+        "summary": "Consultar time pela data",
+        "description": "Retorna a composição da escalação na data exata.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Data"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado da consulta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeConsultaResponse"
+                },
+                "example": {
+                  "clube": "Azul",
+                  "data": "2026-03-01",
+                  "integrantes": [
+                    {
+                      "id": 1,
+                      "nome": "Ana",
+                      "funcao": "Ataque"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          },
+          "404": {
+            "$ref": "#/components/responses/NaoEncontrado"
+          }
+        }
+      }
+    },
+    "/api/v1/consultas/integrante-mais-usado": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "operationId": "integranteMaisUsado",
+        "summary": "Consultar integrante mais usado",
+        "description": "Conta a presença dos integrantes nas escalações. Limites inclusivos e opcionais; omita ambos para usar todo o histórico.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/DataFinal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado da consulta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegranteResponse"
+                },
+                "example": {
+                  "id": 1,
+                  "nome": "Ana",
+                  "funcao": "Ataque"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          },
+          "404": {
+            "$ref": "#/components/responses/NaoEncontrado"
+          }
+        }
+      }
+    },
+    "/api/v1/consultas/integrantes-do-time-mais-recorrente": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "operationId": "integrantesDoTimeMaisRecorrente",
+        "summary": "Consultar integrantes da composição mais recorrente",
+        "description": "Considera clube e conjunto de IDs dos integrantes, independentemente da ordem. Retorna [] sem resultados. Limites inclusivos e opcionais; omita ambos para usar todo o histórico.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/DataFinal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado da consulta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "example": [
+                  "Ana",
+                  "Bia"
+                ]
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          }
+        }
+      }
+    },
+    "/api/v1/consultas/funcao-mais-recorrente": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "operationId": "funcaoMaisRecorrente",
+        "summary": "Consultar função mais recorrente",
+        "description": "Retorna a função com maior número de ocorrências. A chave Função preserva o exemplo do desafio. Limites inclusivos e opcionais; omita ambos para usar todo o histórico.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/DataFinal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado da consulta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FuncaoResponse"
+                },
+                "example": {
+                  "Função": "Ataque"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          },
+          "404": {
+            "$ref": "#/components/responses/NaoEncontrado"
+          }
+        }
+      }
+    },
+    "/api/v1/consultas/clube-mais-recorrente": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "operationId": "clubeMaisRecorrente",
+        "summary": "Consultar clube mais recorrente",
+        "description": "Retorna o clube com maior número de escalações. Limites inclusivos e opcionais; omita ambos para usar todo o histórico.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/DataFinal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado da consulta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClubeResponse"
+                },
+                "example": {
+                  "clube": "Azul"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          },
+          "404": {
+            "$ref": "#/components/responses/NaoEncontrado"
+          }
+        }
+      }
+    },
+    "/api/v1/consultas/contagem-de-clubes": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "operationId": "contagemDeClubesNoPeriodo",
+        "summary": "Contar escalações por clube",
+        "description": "Retorna um mapa de clube para número de escalações, ou {} sem resultados. Limites inclusivos e opcionais; omita ambos para usar todo o histórico.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/DataFinal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado da consulta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContagemResponse"
+                },
+                "example": {
+                  "Azul": 2,
+                  "Verde": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          }
+        }
+      }
+    },
+    "/api/v1/consultas/contagem-por-funcao": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "operationId": "contagemPorFuncao",
+        "summary": "Contar ocorrências por função",
+        "description": "Retorna um mapa de função para ocorrências, ou {} sem resultados. Limites inclusivos e opcionais; omita ambos para usar todo o histórico.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/DataFinal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado da consulta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContagemResponse"
+                },
+                "example": {
+                  "Ataque": 3,
+                  "Defesa": 2
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "IntegranteRequest": {
+        "type": "object",
+        "required": [
+          "nome",
+          "funcao"
+        ],
+        "properties": {
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Limite após remoção de espaços nas extremidades."
+          },
+          "funcao": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Limite após remoção de espaços nas extremidades."
+          }
+        }
+      },
+      "IntegranteResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "funcao"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Limite após remoção de espaços nas extremidades."
+          },
+          "funcao": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Limite após remoção de espaços nas extremidades."
+          }
+        }
+      },
+      "TimeRequest": {
+        "type": "object",
+        "required": [
+          "clube",
+          "data",
+          "idsIntegrantes"
+        ],
+        "properties": {
+          "clube": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Limite após remoção de espaços nas extremidades."
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "idsIntegrantes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      },
+      "TimeResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "clube",
+          "data",
+          "integrantes"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "clube": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Limite após remoção de espaços nas extremidades."
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "integrantes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegranteResponse"
+            }
+          }
+        }
+      },
+      "TimeConsultaResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "clube",
+          "integrantes"
+        ],
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "clube": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Limite após remoção de espaços nas extremidades."
+          },
+          "integrantes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegranteResponse"
+            }
+          }
+        }
+      },
+      "FuncaoResponse": {
+        "type": "object",
+        "required": [
+          "Função"
+        ],
+        "properties": {
+          "Função": {
+            "type": "string"
+          }
+        }
+      },
+      "ClubeResponse": {
+        "type": "object",
+        "required": [
+          "clube"
+        ],
+        "properties": {
+          "clube": {
+            "type": "string"
+          }
+        }
+      },
+      "ContagemResponse": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 0
+        }
+      },
+      "ProblemDetail": {
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "codigo"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "campos": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "Id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1
+        },
+        "example": 1
+      },
+      "Data": {
+        "name": "data",
+        "in": "query",
+        "required": true,
+        "description": "Data exata da escalação.",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2026-03-01"
+      },
+      "DataInicial": {
+        "name": "dataInicial",
+        "in": "query",
+        "required": false,
+        "description": "Limite inicial inclusivo. Omitir para não aplicar limite inicial.",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "DataFinal": {
+        "name": "dataFinal",
+        "in": "query",
+        "required": false,
+        "description": "Limite final inclusivo. Omitir para não aplicar limite final.",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "responses": {
+      "RequisicaoInvalida": {
+        "description": "VALIDACAO: campos inválidos; CORPO_INVALIDO: JSON ausente ou ilegível; PARAMETRO_INVALIDO: IDs repetidos na composição de um time.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Dados inválidos",
+              "status": 400,
+              "detail": "Revise os campos informados.",
+              "instance": "/api/v1/integrantes",
+              "codigo": "VALIDACAO",
+              "campos": {
+                "nome": "Informe o nome."
+              }
+            }
+          }
+        }
+      },
+      "ParametroInvalido": {
+        "description": "PARAMETRO_INVALIDO: data ou ID inválido, parâmetro obrigatório ausente ou intervalo invertido.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Parâmetro inválido",
+              "status": 400,
+              "detail": "Formato inválido para o parâmetro data.",
+              "instance": "/api/v1/consultas/time-da-data",
+              "codigo": "PARAMETRO_INVALIDO"
+            }
+          }
+        }
+      },
+      "NaoEncontrado": {
+        "description": "Recurso ou resultado inexistente.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Recurso não encontrado",
+              "status": 404,
+              "detail": "Nenhum resultado encontrado.",
+              "instance": "/api/v1/consultas/time-da-data",
+              "codigo": "RECURSO_NAO_ENCONTRADO"
+            }
+          }
+        }
+      },
+      "DataOcupada": {
+        "description": "Já existe uma escalação na data informada.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Data ocupada",
+              "status": 409,
+              "detail": "Já existe uma escalação para esta data.",
+              "instance": "/api/v1/times",
+              "codigo": "ESCALACAO_CONFLITO"
+            }
+          }
+        }
+      },
+      "IntegrantesAusentes": {
+        "description": "Um ou mais IDs não existem; nenhuma escalação é gravada.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetail"
+            },
+            "example": {
+              "type": "about:blank",
+              "title": "Integrantes não encontrados",
+              "status": 422,
+              "detail": "Integrantes não encontrados.",
+              "instance": "/api/v1/times",
+              "codigo": "INTEGRANTES_NAO_ENCONTRADOS",
+              "ids": [
+                99
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

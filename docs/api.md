@@ -131,3 +131,30 @@ Os testes HTTP usam o ApiService real e simulam somente o carregamento do histó
 Os cinco cenários cobrem o fluxo de cadastro e as sete consultas, filtro inclusivo, rejeição de integrante inexistente sem gravação parcial, conflito de data preservando a escalação original, validação de cadastro e contratos de histórico vazio. O teste não substitui a futura validação com PostgreSQL e servidor HTTP publicado.
 
 Execução isolada: `./mvnw -Dtest=ApiIntegracaoTest test` (Windows: `mvnw.cmd -Dtest=ApiIntegracaoTest test`).
+
+## Contrato OpenAPI e documentação interativa
+
+Com a aplicação em execução (PostgreSQL configurado), acesse:
+
+- Swagger UI: http://localhost:8080/api-docs/index.html
+- Contrato OpenAPI 3.0.3: http://localhost:8080/openapi.json
+
+Os endereços seguem a porta e o contexto em que o backend foi implantado.
+Expanda uma operação, selecione **Try it out**, informe os parâmetros ou o JSON
+e execute. Os cadastros POST alteram os dados da instância em uso.
+
+O contrato é versionado em [openapi.json](../src/main/resources/static/openapi.json)
+e descreve as 13 operações, parâmetros, exemplos, respostas de sucesso e erros
+de negócio previstos. Pode também ser importado em clientes compatíveis com
+OpenAPI. O Swagger UI é distribuído como WebJar pelo Maven, sem CDN nem validação
+remota; após o build, a interface não exige conexão com serviços externos.
+
+Optamos por um contrato explícito, separado dos controladores, para documentar
+as regras de negócio e os formatos de resposta que não seriam inferidos
+automaticamente (por exemplo, mapas dinâmicos, limites de período e erros de domínio).
+O teste `ApiDocumentacaoTest` compara as rotas e verbos publicados com os
+mapeamentos reais e verifica a disponibilidade dos recursos da interface.
+Alterações de formatos e respostas também devem atualizar o contrato e os
+testes correspondentes; a comparação de rotas não valida todo o schema.
+
+Execução isolada no Windows: `mvnw.cmd -Dtest=ApiDocumentacaoTest test`.
