@@ -6,6 +6,8 @@ import br.com.duxusdesafio.model.Time;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -31,12 +33,31 @@ public class ApiService {
     }
 
     /**
-     * Vai retornar o integrante que estiver presente na maior quantidade de times
-     * dentro do período
+     * Retorna o integrante presente no maior número de escalações do período.
+     * A identidade é o ID, mesmo quando os registros são objetos Java distintos.
+     * Em empate, retorna o integrante de menor ID; sem participações, retorna null.
      */
-    public Integrante integranteMaisUsado(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes){
-        // TODO Implementar método seguindo as instruções!
-        return null;
+    public Integrante integranteMaisUsado(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes) {
+        Map<Long, Long> participacoes = new HashMap<>();
+        Integrante vencedor = null;
+        long maiorContagem = 0;
+
+        Iterator<Time> times = timesNoPeriodo(dataInicial, dataFinal, todosOsTimes).iterator();
+        while (times.hasNext()) {
+            for (ComposicaoTime vinculo : times.next().getComposicao()) {
+                Integrante integrante = vinculo.getIntegrante();
+                long id = integrante.getId();
+                // A composição já garante que cada ID aparece no máximo uma vez por escalação.
+                long quantidade = participacoes.merge(id, 1L, Long::sum);
+                if (vencedor == null || quantidade > maiorContagem
+                        || (quantidade == maiorContagem && id < vencedor.getId())) {
+                    vencedor = integrante;
+                    maiorContagem = quantidade;
+                }
+            }
+        }
+
+        return vencedor;
     }
 
     /**
