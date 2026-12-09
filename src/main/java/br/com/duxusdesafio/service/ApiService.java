@@ -1,5 +1,6 @@
 package br.com.duxusdesafio.service;
 
+import br.com.duxusdesafio.model.ComposicaoTime;
 import br.com.duxusdesafio.model.Integrante;
 import br.com.duxusdesafio.model.Time;
 import org.springframework.stereotype.Service;
@@ -92,12 +93,11 @@ public class ApiService {
                 .filter(time -> fim == null || !time.getData().isAfter(fim));
     }
 
-    /**
-     * Vai retornar o número (quantidade) de Funções dentro do período
-     */
-    public Map<String, Long> contagemPorFuncao(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes){
-        // TODO Implementar método seguindo as instruções!
-        return null;
+    /** Conta cada participação na escalação, inclusive as do mesmo integrante em datas diferentes. */
+    public Map<String, Long> contagemPorFuncao(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes) {
+        return timesNoPeriodo(dataInicial, dataFinal, todosOsTimes)
+                .flatMap(time -> time.getComposicao().stream())
+                .map(ComposicaoTime::getIntegrante)
+                .collect(Collectors.groupingBy(Integrante::getFuncao, Collectors.counting()));
     }
-
 }
