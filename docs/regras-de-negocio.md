@@ -61,7 +61,7 @@ composição, considerando operações médias de mapas hash:
 
 ## Testes
 
-Para executar a suíte completa, na raiz do repositório:
+Para executar a suíte completa, no diretório `backend/`:
 
 ```powershell
 .\mvnw.cmd test

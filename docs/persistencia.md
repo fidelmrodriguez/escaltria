@@ -108,7 +108,7 @@ pelos cadastros; EscalacaoRegistrada inclui o ID da escalação, que não
 
 ## Versionamento
 
-O Flyway é responsável pelas migrações em `src/main/resources/db/migration`.
+O Flyway é responsável pelas migrações em `backend/src/main/resources/db/migration`.
 A versão V1 cria o esquema inicial em um banco vazio, sem dados de demonstração.
 As evoluções seguintes serão novas migrações, preservando o histórico e os
 checksums registrados pelo Flyway. O Hibernate apenas valida o esquema
@@ -121,7 +121,7 @@ da regra de negócio será transferida ao banco.
 
 ## Validação
 
-No PowerShell, execute `.\mvnw.cmd clean test`.
+No PowerShell, dentro de `backend/`, execute `.\mvnw.cmd clean test`.
 Os testes de integração de esquema utilizam o perfil test, executam a migração
 real no HSQLDB e verificam geração de IDs, homônimos, chaves estrangeiras,
 unicidade, validação de textos e remoção de vínculos. Cada teste utiliza uma

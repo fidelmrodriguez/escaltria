@@ -1,2 +1,13 @@
+# Backend Maven (inclui resíduos da estrutura anterior)
 target/
 .mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+node_modules/
+dist/
+coverage/
+
+# Configuração local e segredos
+.env
+.env.*
+!.env.example
