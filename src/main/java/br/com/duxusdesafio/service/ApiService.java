@@ -48,12 +48,9 @@ public class ApiService {
         return null;
     }
 
-    /**
-     * Vai retornar a função mais recorrente nos times dentro do período
-     */
-    public String funcaoMaisRecorrente(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes){
-        // TODO Implementar método seguindo as instruções!
-        return null;
+    /** Retorna a função com mais participações; em empate, usa a ordem natural do nome. */
+    public String funcaoMaisRecorrente(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes) {
+        return nomeMaisFrequente(contagemPorFuncao(dataInicial, dataFinal, todosOsTimes));
     }
 
     /**
@@ -61,11 +58,15 @@ public class ApiService {
      * Em empate, prevalece o menor nome na ordem natural de String.
      */
     public String clubeMaisRecorrente(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes) {
+        return nomeMaisFrequente(contagemDeClubesNoPeriodo(dataInicial, dataFinal, todosOsTimes));
+    }
+
+    private String nomeMaisFrequente(Map<String, Long> contagens) {
         String vencedor = null;
         long maiorContagem = 0;
-        for (Map.Entry<String, Long> clube : contagemDeClubesNoPeriodo(dataInicial, dataFinal, todosOsTimes).entrySet()) {
-            String nome = clube.getKey();
-            long quantidade = clube.getValue();
+        for (Map.Entry<String, Long> entrada : contagens.entrySet()) {
+            String nome = entrada.getKey();
+            long quantidade = entrada.getValue();
             if (quantidade > maiorContagem || (quantidade == maiorContagem && nome.compareTo(vencedor) < 0)) {
                 vencedor = nome;
                 maiorContagem = quantidade;
