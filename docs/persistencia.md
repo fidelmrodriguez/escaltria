@@ -35,13 +35,35 @@ erDiagram
   impedido pelo banco, preservando o histórico.
 - Nome e nome do clube têm limite de 120 caracteres; função, de 80.
   São obrigatórios e não aceitam textos vazios ou compostos somente por espaços.
-  A camada de cadastro também validará e normalizará os textos.
-- A exigência de pelo menos um integrante e a criação da escalação completa
-  serão garantidas pelo serviço transacional de cadastro. Não há limite de
+  As entidades de cadastro validam e normalizam os textos antes da persistência.
+- A entidade TimeEntity exige pelo menos um integrante cadastrado.
+  O serviço de cadastro coordenará a criação completa em uma transação. Não há limite de
   integrantes por esporte.
 - A chave única da data e a chave única da composição já fornecem índices
   para os respectivos campos iniciais. Um índice adicional em id_integrante
   apoia buscas de vínculos e a verificação da chave estrangeira.
+
+## Mapeamento JPA
+
+O pacote `persistence.entity` contém IntegranteEntity, TimeEntity e
+ComposicaoTimeEntity, cada uma correspondente a uma tabela da migração V1.
+As entidades são separadas do modelo de análise em `model`: o ApiService
+continua trabalhando com objetos Java sem depender de um contexto de
+persistência, Hibernate ou consultas SQL.
+
+TimeEntity é responsável pela criação de seus vínculos, não pela criação
+dos integrantes. A composição é mapeada como OneToMany, com cascade e
+orphan removal para os vínculos; ComposicaoTimeEntity possui duas
+associações ManyToOne, sem propagação de operações para IntegranteEntity.
+Assim, remover um time não remove integrantes compartilhados com outros
+times. A composição é carregada sob demanda (LAZY) e ordenada pelo
+identificador do vínculo. Os vínculos não possuem setter público e a
+coleção exposta pelo getter é uma cópia não modificável.
+
+Os dados são validados no momento da construção das entidades e novamente
+protegidos pelas restrições do banco. A unicidade da data e a existência
+dos integrantes serão tratadas também no serviço de cadastro, sem substituir
+as garantias relacionais.
 
 ## Versionamento
 
@@ -65,3 +87,7 @@ unicidade, validação de textos e remoção de vínculos. Cada teste utiliza um
 transação revertida ao final. Não é necessário instalar PostgreSQL para essa
 suíte. A execução contra PostgreSQL real será validada na etapa de integração
 da persistência.
+
+Os testes de mapeamento JPA persistem e recuperam o grafo após limpar o
+contexto de persistência, exercitam a remoção de composições preservando
+integrantes compartilhados e verificam a rejeição de vínculos duplicados.
