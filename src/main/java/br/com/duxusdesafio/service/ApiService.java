@@ -7,19 +7,24 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Service que possuirá as regras de negócio para o processamento dos dados
  * solicitados no desafio!
  */
+@Service
 public class ApiService {
 
     /**
-     * Vai retornar um Time, com a composição do time daquela data
+     * Busca a escalação da data exata. Retorna null quando a data não possui escalação.
      */
-    public Time timeDaData(LocalDate data, List<Time> todosOsTimes){
-        // TODO Implementar método seguindo as instruções!
-        return null;
+    public Time timeDaData(LocalDate data, List<Time> todosOsTimes) {
+        Objects.requireNonNull(data, "Informe a data da consulta.");
+        return todosOsTimes.stream()
+                .filter(time -> data.equals(time.getData()))
+                .findFirst()
+                .orElse(null);
     }
 
     /**
