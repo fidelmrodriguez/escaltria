@@ -37,7 +37,7 @@ erDiagram
   São obrigatórios e não aceitam textos vazios ou compostos somente por espaços.
   As entidades de cadastro validam e normalizam os textos antes da persistência.
 - A entidade TimeEntity exige pelo menos um integrante cadastrado.
-  O serviço de cadastro coordenará a criação completa em uma transação. Não há limite de
+  O serviço de cadastro coordena a criação completa em uma transação. Não há limite de
   integrantes por esporte.
 - A chave única da data e a chave única da composição já fornecem índices
   para os respectivos campos iniciais. Um índice adicional em id_integrante
@@ -62,7 +62,7 @@ coleção exposta pelo getter é uma cópia não modificável.
 
 Os dados são validados no momento da construção das entidades e novamente
 protegidos pelas restrições do banco. A unicidade da data e a existência
-dos integrantes serão tratadas também no serviço de cadastro, sem substituir
+dos integrantes são tratadas também no serviço de cadastro, sem substituir
 as garantias relacionais.
 
 ## Repositórios e fronteira de leitura
@@ -83,6 +83,28 @@ Esse carregamento é intencionalmente integral para cumprir o enunciado.
 Em um sistema com histórico muito maior, seria necessário avaliar o volume
 de memória e uma estratégia de processamento em lotes sem alterar as regras
 de negócio.
+
+## Serviços transacionais de cadastro
+
+IntegranteCadastroService cadastra e lista integrantes. Nomes iguais não
+impedem o cadastro, pois a identidade de um integrante é seu ID.
+
+TimeCadastroService valida os IDs recebidos, busca os integrantes em lote
+com findAllById e rejeita a seleção inteira se algum ID estiver ausente.
+A lista é reconstruída na ordem da seleção. A criação do time e dos vínculos
+ocorre na mesma transação, sem criar novamente os integrantes.
+
+Uma consulta prévia detecta datas ocupadas. Como requisições concorrentes
+podem passar nessa consulta, a restrição única de data é a proteção
+definitiva. O serviço realiza saveAndFlush e converte exclusivamente a
+violação identificada da restrição uk_time_escalado_data em um conflito
+de escalação. Outras falhas de integridade não são ocultadas.
+A exceção interrompe a transação, preservando a atomicidade.
+
+Os resultados dos serviços são objetos independentes do contexto JPA.
+MapeadorDominio centraliza as conversões utilizadas pelo histórico e
+pelos cadastros; EscalacaoRegistrada inclui o ID da escalação, que não
+é necessário no modelo de análise.
 
 ## Versionamento
 
@@ -116,3 +138,8 @@ por data e a integração entre o banco e as sete consultas do ApiService.
 Um cenário com vários times e integrantes mede apenas os comandos SQL da
 leitura, usando as estatísticas do Hibernate, e exige uma única consulta
 para carregar e converter todo o histórico.
+
+Os testes unitários com JUnit e Mockito verificam as regras dos serviços
+sem utilizar o banco, inclusive a tradução da falha de unicidade concorrente.
+O mock maker por subclasses evita anexação dinâmica de agentes no Java 21;
+os testes desta aplicação não precisam de mocks de classes finais.

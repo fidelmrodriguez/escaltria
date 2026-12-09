@@ -1,10 +1,6 @@
 package br.com.duxusdesafio.persistence;
 
-import br.com.duxusdesafio.model.Integrante;
 import br.com.duxusdesafio.model.Time;
-import br.com.duxusdesafio.persistence.entity.ComposicaoTimeEntity;
-import br.com.duxusdesafio.persistence.entity.IntegranteEntity;
-import br.com.duxusdesafio.persistence.entity.TimeEntity;
 import br.com.duxusdesafio.persistence.repository.TimeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,19 +24,7 @@ public class HistoricoEscalacoes {
     @Transactional(readOnly = true)
     public List<Time> carregarTodos() {
         return timeRepository.findAllByOrderByDataAsc().stream()
-                .map(HistoricoEscalacoes::converterTime)
+                .map(MapeadorDominio::paraTime)
                 .toList();
-    }
-
-    private static Time converterTime(TimeEntity time) {
-        List<Integrante> integrantes = time.getComposicao().stream()
-                .map(ComposicaoTimeEntity::getIntegrante)
-                .map(HistoricoEscalacoes::converterIntegrante)
-                .toList();
-        return new Time(time.getNomeDoClube(), time.getData(), integrantes);
-    }
-
-    private static Integrante converterIntegrante(IntegranteEntity integrante) {
-        return new Integrante(integrante.getId(), integrante.getNome(), integrante.getFuncao());
     }
 }
