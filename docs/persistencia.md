@@ -141,5 +141,18 @@ para carregar e converter todo o histórico.
 
 Os testes unitários com JUnit e Mockito verificam as regras dos serviços
 sem utilizar o banco, inclusive a tradução da falha de unicidade concorrente.
-O mock maker por subclasses evita anexação dinâmica de agentes no Java 21;
-os testes desta aplicação não precisam de mocks de classes finais.
+O mock maker por subclasses é a estratégia padrão dos testes da aplicação.
+O Maven também registra o Mockito como agente de inicialização do JVM de
+testes, evitando a necessidade de anexação dinâmica caso o modo inline
+seja solicitado. Essa configuração não altera a execução da aplicação.
+
+Os testes CadastrosIntegracaoTest executam os serviços com transações reais
+e um banco HSQLDB exclusivo em memória. Não há uma transação de teste
+englobando a classe: cada chamada pode concluir sua própria transação.
+São verificados os cadastros confirmados, homônimos, participantes repetidos
+ou inexistentes, conflitos de data, integração com as análises e rollback
+de uma escalação completa após uma violação real de integridade posterior
+ao flush. A limpeza é restrita à base descartável dessa classe.
+
+A suíte automatizada não exige Docker nem PostgreSQL local. A compatibilidade
+com o PostgreSQL de produção será exercitada na etapa de infraestrutura.
