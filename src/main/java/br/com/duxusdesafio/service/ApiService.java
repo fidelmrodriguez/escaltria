@@ -61,12 +61,65 @@ public class ApiService {
     }
 
     /**
-     * Vai retornar uma lista com os nomes dos integrantes do time mais recorrente dentro do período.
-     * OBS: Time é o clube + composição em determinada data
+     * Agrupa escalações pelo clube e pelos IDs ordenados, sem considerar a ordem de seleção.
+     * Em empate, prevalece o menor clube e depois a menor sequência de IDs.
+     * Retorna os nomes em ordem de ID, ou uma lista vazia quando não há composição.
      */
-    public List<String> integrantesDoTimeMaisRecorrente(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes){
-        // TODO Implementar método seguindo as instruções!
-        return null;
+    public List<String> integrantesDoTimeMaisRecorrente(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes) {
+        Map<ChaveComposicao, Long> contagens = new HashMap<>();
+        Map<ChaveComposicao, Time> representantes = new HashMap<>();
+        timesNoPeriodo(dataInicial, dataFinal, todosOsTimes)
+                .filter(time -> !time.getComposicao().isEmpty())
+                .forEach(time -> {
+                    ChaveComposicao chave = new ChaveComposicao(time);
+                    contagens.merge(chave, 1L, Long::sum);
+                    representantes.merge(chave, time, (a, b) -> a.getData().isBefore(b.getData()) ? a : b);
+                });
+        return contagens.entrySet().stream()
+                .min(Map.Entry.<ChaveComposicao, Long>comparingByValue().reversed()
+                        .thenComparing(Map.Entry.comparingByKey()))
+                .map(entrada -> representantes.get(entrada.getKey()).getComposicao().stream()
+                        .map(ComposicaoTime::getIntegrante)
+                        .sorted(java.util.Comparator.comparingLong(Integrante::getId))
+                        .map(Integrante::getNome)
+                        .collect(Collectors.toList()))
+                .orElseGet(List::of);
+    }
+
+    /** Chave imutável que representa a identidade de uma composição. */
+    private static final class ChaveComposicao implements Comparable<ChaveComposicao> {
+        private final String clube;
+        private final List<Long> ids;
+
+        private ChaveComposicao(Time time) {
+            clube = time.getNomeDoClube();
+            ids = List.copyOf(time.getComposicao().stream()
+                    .map(vinculo -> vinculo.getIntegrante().getId())
+                    .sorted().collect(Collectors.toList()));
+        }
+
+        @Override
+        public int compareTo(ChaveComposicao outra) {
+            int comparacao = clube.compareTo(outra.clube);
+            if (comparacao != 0) return comparacao;
+            for (int i = 0; i < Math.min(ids.size(), outra.ids.size()); i++) {
+                comparacao = Long.compare(ids.get(i), outra.ids.get(i));
+                if (comparacao != 0) return comparacao;
+            }
+            return Integer.compare(ids.size(), outra.ids.size());
+        }
+
+        @Override
+        public boolean equals(Object objeto) {
+            if (!(objeto instanceof ChaveComposicao)) return false;
+            ChaveComposicao outra = (ChaveComposicao) objeto;
+            return clube.equals(outra.clube) && ids.equals(outra.ids);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(clube, ids);
+        }
     }
 
     /** Retorna a função com mais participações; em empate, usa a ordem natural do nome. */
