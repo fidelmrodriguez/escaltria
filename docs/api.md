@@ -123,3 +123,11 @@ Resultados singulares inexistentes retornam 404; a composição vazia retorna `[
 e contagens vazias retornam `{}`. Cada requisição válida carrega o histórico uma
 vez por meio de HistoricoEscalacoes e delega o cálculo ao ApiService em Java.
 Os testes HTTP usam o ApiService real e simulam somente o carregamento do histórico.
+
+## Integração HTTP com persistência
+
+`ApiIntegracaoTest` utiliza o contexto MVC completo com MockMvc, serviços e repositórios reais, Flyway e um banco HSQLDB em memória exclusivo (`escaltria-api-test`). Não utiliza mocks nem transação externa de teste. Os registros são removidos após cada cenário, respeitando as chaves estrangeiras.
+
+Os cinco cenários cobrem o fluxo de cadastro e as sete consultas, filtro inclusivo, rejeição de integrante inexistente sem gravação parcial, conflito de data preservando a escalação original, validação de cadastro e contratos de histórico vazio. O teste não substitui a futura validação com PostgreSQL e servidor HTTP publicado.
+
+Execução isolada: `./mvnw -Dtest=ApiIntegracaoTest test` (Windows: `mvnw.cmd -Dtest=ApiIntegracaoTest test`).
