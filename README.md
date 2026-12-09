@@ -152,3 +152,7 @@ Você pode fazer as telas da maneira mais simples possível e usar qualquer fram
 - Tela de consultas
 
 O mais importante é a tela estar funcional, a beleza não será avaliada.
+
+## Implementação — Escaltria
+
+- [Regras de negócio e decisões de modelagem](docs/regras-de-negocio.md)

@@ -18,7 +18,10 @@ public class Time {
     }
 
     public Time(String nomeDoClube, LocalDate data, List<Integrante> integrantes) {
-        this.nomeDoClube = Objects.requireNonNull(nomeDoClube, "Informe o clube.");
+        if (nomeDoClube == null || nomeDoClube.isBlank()) {
+            throw new IllegalArgumentException("Informe o clube.");
+        }
+        this.nomeDoClube = nomeDoClube.strip();
         this.data = Objects.requireNonNull(data, "Informe a data da escalação.");
         Set<Long> ids = new HashSet<>();
         List<ComposicaoTime> vinculos = new ArrayList<>();

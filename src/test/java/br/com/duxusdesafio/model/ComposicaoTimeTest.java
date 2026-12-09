@@ -40,4 +40,14 @@ class ComposicaoTimeTest {
         assertEquals("Defesa", integrante.getFuncao());
         assertThrows(IllegalArgumentException.class, () -> new Integrante(2, "Bia", " "));
     }
+    @Test
+    void normalizaNomeDoClube() {
+        assertEquals("Azul", new Time(" Azul ", data).getNomeDoClube());
+    }
+
+    @Test
+    void rejeitaClubeEmBrancoOuNulo() {
+        assertThrows(IllegalArgumentException.class, () -> new Time(" ", data));
+        assertThrows(IllegalArgumentException.class, () -> new Time(null, data));
+    }
 }

@@ -53,6 +53,13 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- Banco embarcado exclusivo dos testes de contexto. -->
+		<dependency>
+			<groupId>org.hsqldb</groupId>
+			<artifactId>hsqldb</artifactId>
+			<scope>test</scope>
+		</dependency>
+
 		<!-- https://mvnrepository.com/artifact/com.tngtech.junit.dataprovider/junit4-dataprovider -->
 		<dependency>
 			<groupId>com.tngtech.junit.dataprovider</groupId>
