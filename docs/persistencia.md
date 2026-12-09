@@ -65,6 +65,25 @@ protegidos pelas restrições do banco. A unicidade da data e a existência
 dos integrantes serão tratadas também no serviço de cadastro, sem substituir
 as garantias relacionais.
 
+## Repositórios e fronteira de leitura
+
+Os repositórios Spring Data JPA oferecem persistência, listagem dos integrantes
+por nome e ID, verificação de existência de escalação por data e leitura do
+histórico completo em ordem cronológica. A consulta de existência atende
+somente à validação do cadastro; não é usada para os cálculos estatísticos.
+
+A leitura do histórico utiliza `@EntityGraph` em TimeRepository para buscar
+a composição e seus integrantes em conjunto, evitando o problema N+1.
+A classe HistoricoEscalacoes converte todo o grafo em objetos do pacote
+`model` dentro de uma transação de leitura. A lista resultante não depende
+da sessão do Hibernate. O ApiService recebe todos os times e realiza a
+filtragem de período, os agrupamentos e as contagens exclusivamente em Java.
+
+Esse carregamento é intencionalmente integral para cumprir o enunciado.
+Em um sistema com histórico muito maior, seria necessário avaliar o volume
+de memória e uma estratégia de processamento em lotes sem alterar as regras
+de negócio.
+
 ## Versionamento
 
 O Flyway é responsável pelas migrações em `src/main/resources/db/migration`.
@@ -91,3 +110,9 @@ da persistência.
 Os testes de mapeamento JPA persistem e recuperam o grafo após limpar o
 contexto de persistência, exercitam a remoção de composições preservando
 integrantes compartilhados e verificam a rejeição de vínculos duplicados.
+
+Os testes dos repositórios verificam a listagem determinística, a existência
+por data e a integração entre o banco e as sete consultas do ApiService.
+Um cenário com vários times e integrantes mede apenas os comandos SQL da
+leitura, usando as estatísticas do Hibernate, e exige uma única consulta
+para carregar e converter todo o histórico.
