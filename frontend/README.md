@@ -1,21 +1,31 @@
 # Escaltria — Frontend
 
-Interface web planejada em Vue 3, TypeScript, Vite e Vue Router.
+Interface web em Vue 3, TypeScript, Vite e Vue Router.
 
 [Visão geral](../README.md) · [Arquitetura](../docs/arquitetura.md) · [Contrato da API](../docs/api.md)
 
-## Escopo
+## Execução local
 
-- Cadastro e listagem de integrantes.
-- Montagem de escalações com seleção de integrantes existentes.
-- Consulta das sete análises disponibilizadas pelo backend.
+Requisitos: Node.js 22.12 ou superior (preferencialmente LTS) e npm.
 
-## Organização planejada
+A partir deste diretório, na primeira instalação:
 
-`src/views` reunirá as telas; `components`, os componentes reutilizáveis; `composables`, os comportamentos reativos; `services` e `types`, a integração HTTP tipada; `router` e `layouts`, a navegação e a estrutura visual. Os cálculos permanecem no backend Java.
+```powershell
+npm install
+npm run build
+npm run dev
+```
 
-A interface deverá tratar carregamento, resultados vazios, erros e sucesso, preservando os dados do formulário em caso de falha. A publicação está prevista no Netlify, com proxy para a API.
+Acesse http://localhost:5173. Após versionar o package-lock.json, utilize `npm ci` para instalações reproduzíveis. O comando `npm run typecheck` verifica os tipos; `npm run build` verifica os tipos e gera `dist/`.
+
+## Organização
+
+`src/views` contém as três telas iniciais; `src/router` define a navegação; `App.vue` é o componente raiz. Nos próximos incrementos, `components`, `composables`, `layouts`, `services` e `types` serão adicionados conforme a necessidade.
+
+## Integração
+
+O Vite encaminha requisições `/api` ao backend local em http://localhost:8080 durante o desenvolvimento. Os cálculos permanecem em Java. A publicação no Netlify e seu proxy serão configurados na etapa de infraestrutura.
 
 ## Estado atual
 
-Este diretório contém apenas a documentação inicial. O código Vue, as dependências, os comandos de execução e os testes serão adicionados nos próximos incrementos. Ainda não é possível executar o frontend.
+A estrutura inicial e as três rotas estão implementadas. As telas são provisórias, sem cadastros ou consultas funcionais. A identidade visual, integração HTTP, tratamento de estados e testes serão implementados nos próximos commits.

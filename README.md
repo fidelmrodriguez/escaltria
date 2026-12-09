@@ -12,7 +12,7 @@
 | Escalações | Cadastro transacional com quantidade variável de integrantes, listagem e consulta individual |
 | Análises | Sete consultas em Java, com filtros de data e período conforme a operação |
 | Documentação HTTP | OpenAPI 3.0.3 e Swagger UI |
-| Interface web | Planejada: três telas integradas à API |
+| Interface web | Estrutura inicial e três rotas; integração em desenvolvimento |
 
 ## Tecnologias
 
@@ -21,7 +21,7 @@
 | Backend | Java 21, Spring Boot 4.0.10, Maven Wrapper 3.9.9 |
 | Persistência | Spring Data JPA, Hibernate, PostgreSQL, Flyway |
 | Testes | JUnit, Mockito, MockMvc, HSQLDB em memória |
-| Frontend (planejado) | Vue 3, TypeScript, Vite, Vue Router |
+| Frontend | Vue 3, TypeScript, Vite, Vue Router |
 | Infraestrutura (planejada) | Docker Compose, Netlify, API hospedada e PostgreSQL Neon |
 
 ## Organização
@@ -29,7 +29,7 @@
 ```text
 escaltria/
 ├── backend/     # API, regras de negócio, migrações e testes
-├── frontend/    # Interface web (em preparação)
+├── frontend/    # Interface web Vue
 ├── docs/        # Documentação técnica e enunciado original
 └── README.md
 ```
@@ -47,8 +47,10 @@ Em Linux/macOS: `cd backend && bash mvnw clean test`.
 
 A suíte não exige PostgreSQL nem Docker. Para executar a API com PostgreSQL, consulte o [README do backend](backend/README.md). A documentação interativa estará em `http://localhost:8080/api-docs/index.html` quando a API estiver em execução.
 
+Para executar a estrutura inicial da interface, consulte o [README do frontend](frontend/README.md).
+
 ## Documentação e estado do projeto
 
 Consulte o [índice de documentação](docs/README.md) para conhecer as decisões de negócio, persistência e contratos HTTP. Os sete métodos obrigatórios preservam as assinaturas propostas e processam os dados em Java, sem agregações SQL.
 
-O backend foi validado com 142 testes antes da reorganização. A interface, a validação com PostgreSQL real, a infraestrutura, a CI e a publicação ainda serão concluídas. Não há URL pública de demonstração nesta etapa.
+O backend foi validado com 142 testes após a reorganização. A interface, a validação com PostgreSQL real, a infraestrutura, a CI e a publicação ainda serão concluídas. Não há URL pública de demonstração nesta etapa.
