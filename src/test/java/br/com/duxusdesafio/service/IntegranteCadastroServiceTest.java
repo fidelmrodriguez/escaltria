@@ -10,9 +10,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -60,6 +62,26 @@ class IntegranteCadastroServiceTest {
         assertEquals(List.of(1L, 2L), integrantes.stream().map(i -> i.getId()).toList());
         assertEquals(List.of("Ataque", "Defesa"), integrantes.stream().map(i -> i.getFuncao()).toList());
         assertThrows(UnsupportedOperationException.class, integrantes::clear);
+    }
+
+    @Test
+    void buscaPorIdentidadeEConverteParaDominio() {
+        when(repository.findById(42L)).thenReturn(Optional.of(integrante(42L, "Ana", "Ataque")));
+
+        var resultado = service.buscar(42L).orElseThrow();
+
+        assertEquals(42L, resultado.getId());
+        assertEquals("Ana", resultado.getNome());
+        assertEquals("Ataque", resultado.getFuncao());
+        verify(repository).findById(42L);
+    }
+
+    @Test
+    void retornaOptionalVazioQuandoIntegranteNaoExiste() {
+        when(repository.findById(42L)).thenReturn(Optional.empty());
+
+        assertTrue(service.buscar(42L).isEmpty());
+        verify(repository).findById(42L);
     }
 
     private static IntegranteEntity integrante(long id, String nome, String funcao) {

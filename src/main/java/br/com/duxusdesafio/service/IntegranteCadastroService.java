@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class IntegranteCadastroService {
@@ -22,6 +23,13 @@ public class IntegranteCadastroService {
     public Integrante cadastrar(String nome, String funcao) {
         var entidade = new IntegranteEntity(nome, funcao);
         return MapeadorDominio.paraIntegrante(integranteRepository.save(entidade));
+    }
+
+    /** Busca pela identidade persistida, sem expor entidades JPA ao consumidor. */
+    @Transactional(readOnly = true)
+    public Optional<Integrante> buscar(long id) {
+        return integranteRepository.findById(id)
+                .map(MapeadorDominio::paraIntegrante);
     }
 
     @Transactional(readOnly = true)

@@ -1,0 +1,88 @@
+# API REST do Escaltria
+
+A base dos endpoints é `/api/v1`. Os corpos de requisição e resposta bem-sucedida
+utilizam JSON. Os controladores recebem e devolvem DTOs, sem serializar entidades
+JPA. Validações HTTP não substituem as invariantes dos serviços e da persistência.
+
+## Integrantes
+
+| Método | Caminho | Resultado |
+| --- | --- | --- |
+| POST | /api/v1/integrantes | 201 Created, integrante cadastrado e cabeçalho Location |
+| GET | /api/v1/integrantes | 200 OK, lista ordenada por nome e ID |
+| GET | /api/v1/integrantes/{id} | 200 OK, integrante identificado pelo ID; 404 se inexistente |
+
+### Cadastro
+
+Envie `Content-Type: application/json`.
+
+```json
+{
+  "nome": "Ana",
+  "funcao": "Ataque"
+}
+```
+
+Nome e função são obrigatórios, com limites de 120 e 80 caracteres,
+respectivamente, após remover espaços nas extremidades. Homônimos são permitidos.
+O ID é gerado pelo banco e não faz parte dos dados de cadastro.
+
+Exemplo de resposta 201 Created, com `Location: /api/v1/integrantes/42`:
+
+```json
+{
+  "id": 42,
+  "nome": "Ana",
+  "funcao": "Ataque"
+}
+```
+
+A listagem devolve um array dessas representações ou `[]` quando não há
+integrantes. O ID utilizado na consulta individual deve ser um inteiro positivo.
+
+## Erros esperados
+
+Os erros tratados pela camada web utilizam Problem Details (RFC 9457),
+com o tipo de conteúdo `application/problem+json`.
+O campo adicional `codigo` identifica a categoria do erro para clientes da API.
+Erros de validação incluem `campos`, um mapa de nomes de campos para mensagens.
+O corpo não inclui valores rejeitados, stack traces nem detalhes do desserializador.
+
+| HTTP | Código | Situação |
+| --- | --- | --- |
+| 400 | VALIDACAO | Campos obrigatórios ausentes ou acima dos limites |
+| 400 | CORPO_INVALIDO | Corpo ausente ou JSON ilegível |
+| 400 | PARAMETRO_INVALIDO | ID que não representa um inteiro positivo |
+| 404 | RECURSO_NAO_ENCONTRADO | Integrante inexistente |
+
+Exemplo de resposta 400:
+
+```json
+{
+  "type": "about:blank",
+  "title": "Dados inválidos",
+  "status": 400,
+  "detail": "Revise os campos informados.",
+  "instance": "/api/v1/integrantes",
+  "codigo": "VALIDACAO",
+  "campos": {
+    "funcao": "Informe a função.",
+    "nome": "Informe o nome."
+  }
+}
+```
+
+## Testes
+
+No PowerShell, a partir da raiz do projeto:
+
+```powershell
+.\mvnw.cmd "-Dtest=IntegranteControllerTest,IntegranteCadastroServiceTest" test
+.\mvnw.cmd clean test
+```
+
+Os testes HTTP utilizam MockMvc em configuração isolada do controlador,
+com serviços simulados pelo Mockito; exercitam serialização, validação,
+códigos de status e localização do recurso cadastrado. Os testes do serviço
+verificam o mapeamento e o acesso ao repositório. A suíte completa também
+inclui os testes de integração da persistência com HSQLDB.
