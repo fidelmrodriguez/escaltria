@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import java.util.Objects;
 
 /**
@@ -65,9 +67,19 @@ public class ApiService {
     /**
      * Vai retornar o número (quantidade) de aparições de cada Clube participante no período
      */
-    public Map<String, Long> contagemDeClubesNoPeriodo(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes){
-        // TODO Implementar método seguindo as instruções!
-        return null;
+    public Map<String, Long> contagemDeClubesNoPeriodo(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes) {
+        return timesNoPeriodo(dataInicial, dataFinal, todosOsTimes)
+                .collect(Collectors.groupingBy(Time::getNomeDoClube, Collectors.counting()));
+    }
+
+    /** Limites inclusivos. Uma extremidade nula deixa aquele lado do intervalo aberto. */
+    private Stream<Time> timesNoPeriodo(LocalDate inicio, LocalDate fim, List<Time> times) {
+        if (inicio != null && fim != null && inicio.isAfter(fim)) {
+            throw new IllegalArgumentException("A data inicial deve ser anterior ou igual à data final.");
+        }
+        return times.stream()
+                .filter(time -> inicio == null || !time.getData().isBefore(inicio))
+                .filter(time -> fim == null || !time.getData().isAfter(fim));
     }
 
     /**
