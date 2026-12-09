@@ -1,7 +1,12 @@
+<script setup lang="ts">
+import PageHeader from '../components/common/PageHeader.vue'
+</script>
+
 <template>
   <section>
-    <h2>Escalações</h2>
-    <p>Montagem e cadastro de times.</p>
-    <p>Funcionalidade em desenvolvimento.</p>
+    <PageHeader title="Escalações" description="Montagem e cadastro de times." />
+    <div class="panel">
+      <p>Funcionalidade em desenvolvimento.</p>
+    </div>
   </section>
 </template>

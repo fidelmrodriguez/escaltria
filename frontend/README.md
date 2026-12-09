@@ -29,3 +29,9 @@ O Vite encaminha requisições `/api` ao backend local em http://localhost:8080 
 ## Estado atual
 
 A estrutura inicial e as três rotas estão implementadas. As telas são provisórias, sem cadastros ou consultas funcionais. A identidade visual, integração HTTP, tratamento de estados e testes serão implementados nos próximos commits.
+
+## Layout e testes
+
+O layout compartilhado fica em `src/layouts/AppLayout.vue`, com navegação e cabeçalho de página em `src/components/common`. Os estilos globais e tokens visuais ficam em `src/assets/styles/main.css`. As telas utilizam componentes reutilizáveis e ainda não possuem integração HTTP.
+
+Execute `npm test` para os testes unitários de componentes (Vitest, Vue Test Utils e jsdom), ou `npm run test:watch` durante o desenvolvimento. Execute `npm run build` para verificar tipos e gerar o bundle. ESLint e Prettier serão configurados em incremento posterior.

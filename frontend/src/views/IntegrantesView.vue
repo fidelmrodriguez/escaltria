@@ -1,7 +1,12 @@
+<script setup lang="ts">
+import PageHeader from '../components/common/PageHeader.vue'
+</script>
+
 <template>
   <section>
-    <h2>Integrantes</h2>
-    <p>Cadastro e listagem de integrantes.</p>
-    <p>Funcionalidade em desenvolvimento.</p>
+    <PageHeader title="Integrantes" description="Cadastro e listagem de integrantes." />
+    <div class="panel">
+      <p>Funcionalidade em desenvolvimento.</p>
+    </div>
   </section>
 </template>
