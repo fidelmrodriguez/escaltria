@@ -2,13 +2,10 @@ package br.com.duxusdesafio;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
-@SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:hsqldb:mem:escaltria-context",
-        "spring.datasource.username=sa",
-        "spring.datasource.password=",
-        "spring.datasource.driver-class-name=org.hsqldb.jdbc.JDBCDriver"
-})
+@SpringBootTest
+@ActiveProfiles("test")
 class DuxusdesafioApplicationTests {
 
 	@Test

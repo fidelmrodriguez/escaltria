@@ -156,6 +156,7 @@ O mais importante é a tela estar funcional, a beleza não será avaliada.
 ## Implementação — Escaltria
 
 - [Regras de negócio e decisões de modelagem](docs/regras-de-negocio.md)
+- [Modelo relacional e migrações do banco de dados](docs/persistencia.md)
 
 ### Base de execução
 
@@ -174,5 +175,6 @@ java -version
 Em Linux/macOS, utilize `bash mvnw clean test`.
 
 A configuração de execução lê `DB_URL`, `DB_USER` e `DB_PASSWORD` do ambiente.
-O banco PostgreSQL será preparado na etapa de persistência; não é necessário para executar
-os testes atuais. O Hibernate não altera automaticamente o esquema de produção.
+O Flyway cria e versiona o esquema a partir das migrações SQL. O perfil de testes usa
+HSQLDB em memória com as mesmas migrações, sem necessidade de um PostgreSQL externo.
+O Hibernate apenas valida o esquema, sem alterá-lo automaticamente.
