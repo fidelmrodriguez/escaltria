@@ -56,11 +56,21 @@ public class ApiService {
     }
 
     /**
-     * Vai retornar o nome do Clube mais comum dentro do período
+     * Retorna o clube com mais escalações ou null se o período estiver vazio.
+     * Em empate, prevalece o menor nome na ordem natural de String.
      */
     public String clubeMaisRecorrente(LocalDate dataInicial, LocalDate dataFinal, List<Time> todosOsTimes) {
-        // TODO Implementar método seguindo as instruções!
-        return null;
+        String vencedor = null;
+        long maiorContagem = 0;
+        for (Map.Entry<String, Long> clube : contagemDeClubesNoPeriodo(dataInicial, dataFinal, todosOsTimes).entrySet()) {
+            String nome = clube.getKey();
+            long quantidade = clube.getValue();
+            if (quantidade > maiorContagem || (quantidade == maiorContagem && nome.compareTo(vencedor) < 0)) {
+                vencedor = nome;
+                maiorContagem = quantidade;
+            }
+        }
+        return vencedor;
     }
 
 
