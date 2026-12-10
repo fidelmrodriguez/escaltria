@@ -53,6 +53,18 @@ docker compose up --build -d
 
 Acesse http://localhost:5173 para a interface e http://localhost:8080/api-docs/index.html para o Swagger. Aguarde a inicialização da API e das migrações. Consulte `docker compose logs -f backend` em caso de dúvida. `docker compose down` encerra os serviços preservando o volume do banco; `docker compose down -v` apaga os dados locais. Não reutilize as credenciais de exemplo em produção.
 
+Em Linux/macOS, substitua `Copy-Item .env.example .env` por `cp .env.example .env`.
+
+## Demonstração pública
+
+| Serviço | Acesso |
+| --- | --- |
+| Interface | [Netlify](https://escaltria.netlify.app/) |
+| API REST | [Integrantes](https://escaltria.fidelmrodriguez.prod.page/api/v1/integrantes) |
+| Documentação interativa | [Swagger UI](https://escaltria.fidelmrodriguez.prod.page/api-docs/index.html) |
+
+A demonstração utiliza dados compartilhados e fictícios. O backend pode demorar a responder após inatividade no plano gratuito. Para testar com dados isolados, prefira o ambiente Docker local.
+
 ## Banco de dados da demonstração
 
 O PostgreSQL em nuvem foi configurado conforme o [guia Neon](docs/neon.md), sem necessidade de instalar o banco localmente. A conexão e a migração V1 foram validadas no PostgreSQL 17.12.
@@ -71,6 +83,16 @@ Em Linux/macOS: `cd backend && bash mvnw clean test`.
 A suíte não exige PostgreSQL nem Docker. Para executar a API com PostgreSQL, consulte o [README do backend](backend/README.md). A documentação interativa estará em `http://localhost:8080/api-docs/index.html` quando a API estiver em execução.
 
 Para executar a interface de cadastro de integrantes, escalações e consultas, consulte o [README do frontend](frontend/README.md).
+
+## Qualidade e avaliação
+
+| Verificação | Cobertura |
+| --- | --- |
+| Backend | 142 testes automatizados |
+| Frontend | 50 testes automatizados, lint, formatação e build |
+| Integração | Sete consultas via HTTP, proxy e persistência após recriação dos containers |
+
+Para reproduzir o cenário funcional, consulte o [roteiro de avaliação](docs/avaliacao.md). Para executar todas as verificações do frontend, use `npm ci` e `npm run check` dentro de `frontend/`.
 
 ## Documentação e estado do projeto
 
