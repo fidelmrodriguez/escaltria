@@ -24,7 +24,7 @@ Acesse http://localhost:5173. O package-lock.json versionado permite instalaçõ
 
 ## Integração
 
-O Vite encaminha requisições `/api` ao backend local em http://localhost:8080 durante o desenvolvimento. Os cálculos permanecem em Java. A publicação no Netlify e seu proxy serão configurados na etapa de infraestrutura.
+O Vite encaminha requisições `/api` ao backend local em http://localhost:8080 durante o desenvolvimento. Os cálculos permanecem em Java. O proxy de produção está definido no `netlify.toml` da raiz, antes do fallback da SPA. Consulte o [guia de publicação no Netlify](../docs/deploy-frontend.md).
 
 ## Estado atual
 

@@ -30,4 +30,4 @@ Substitua `URL_DA_API` pelo endereço HTTPS atribuído pelo provedor:
 - `https://URL_DA_API/openapi.json`: contrato OpenAPI.
 - `https://URL_DA_API/api-docs/index.html`: Swagger UI.
 
-Confira os logs de inicialização e a preservação dos registros já cadastrados. A URL pública será registrada somente após validação. A disponibilidade e os limites do plano do provedor devem ser conferidos antes de publicar. A API de demonstração não possui autenticação; não use dados pessoais reais.
+Confira os logs de inicialização e a preservação dos registros já cadastrados. A API está publicada em `https://escaltria.fidelmrodriguez.prod.page`. A listagem de integrantes, escalações, contagem de clubes e o contrato OpenAPI foram verificados. O Blitz utiliza o Dockerfile do backend, com frontend desativado e banco Neon externo. No plano gratuito, o serviço entra em repouso após 30 minutos sem visitas; a inicialização observada levou cerca de 71 segundos. A disponibilidade e os limites do plano do provedor devem ser conferidos antes de publicar. A API de demonstração não possui autenticação; não use dados pessoais reais.

@@ -22,4 +22,4 @@ Navegador → Vue / TypeScript → API REST → PostgreSQL
 
 O frontend não reproduzirá os algoritmos Java. Durante o desenvolvimento, o proxy do Vite encaminha `/api` para `http://localhost:8080`. As três telas consomem a API. O Docker Compose define PostgreSQL, backend e frontend Nginx, com proxy de mesma origem e volume persistente; a demonstração publicada, com Netlify, hospedagem da API (Blitz, sujeita à disponibilidade) e Neon. A API será acessada por proxy, e as credenciais ficarão exclusivamente no ambiente do backend.
 
-Esses ambientes ainda não foram implantados. A suíte atual utiliza HSQLDB em memória; a compatibilidade operacional com PostgreSQL real será validada na etapa de infraestrutura.
+O backend Blitz e o PostgreSQL Neon estão operacionais, com migração validada e registros preservados. O proxy Netlify está configurado em `netlify.toml`, aguardando publicação e validação. A execução local do Compose ainda não foi validada. A suíte Java utiliza HSQLDB em memória.

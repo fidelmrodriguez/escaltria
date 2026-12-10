@@ -6,6 +6,7 @@
 - [Regras de negócio](regras-de-negocio.md): critérios das sete consultas.
 - [PostgreSQL no Neon](neon.md): provisionamento, conexão e validação das migrações.
 - [Publicação do backend](deploy-backend.md): configuração de hospedagem e validação HTTP.
+- [Publicação do frontend](deploy-frontend.md): build, proxy e validação no Netlify.
 - [Enunciado original](desafio/README.md): texto preservado do primeiro commit.
 
 [Voltar à visão geral](../README.md) · [Backend](../backend/README.md) · [Frontend](../frontend/README.md)
