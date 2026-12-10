@@ -28,7 +28,7 @@ O Vite encaminha requisições `/api` ao backend local em http://localhost:8080 
 
 ## Estado atual
 
-A estrutura inicial e as três rotas estão implementadas. As telas de integrantes e escalações estão integradas à API; consultas ainda são provisórias.
+A estrutura inicial e as três rotas estão implementadas. As três telas estão integradas à API.
 
 ## Layout e testes
 
@@ -51,3 +51,7 @@ A tela permite cadastrar nome e função, listar integrantes por ID e atualizar 
 ## Escalações
 
 A montagem permite selecionar integrantes existentes por ID, sem limite fixo de participantes. O formulário preserva os dados em caso de erro; conflitos de data são tratados pela API. A listagem apresenta a composição de cada time. Os testes simulam os serviços HTTP; a integração real depende do backend e PostgreSQL.
+
+## Consultas
+
+A tela oferece as sete operações REST, com data obrigatória para time da data e limites opcionais inclusivos nas demais. O composable cancela consultas obsoletas e distingue ausência de resultado de falhas HTTP. Os cálculos permanecem no backend. Os testes simulam os serviços; a integração real será validada na etapa de infraestrutura.
