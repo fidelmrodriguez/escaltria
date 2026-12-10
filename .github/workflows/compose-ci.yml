@@ -1,0 +1,30 @@
+name: Docker Compose CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir ambiente local
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up --build -d
+      - name: Validar integração e persistência
+        run: bash scripts/validar-compose.sh
+      - name: Diagnóstico em caso de falha
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Remover ambiente descartável
+        if: always()
+        run: docker compose down -v --remove-orphans
