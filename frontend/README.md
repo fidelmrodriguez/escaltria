@@ -4,6 +4,8 @@ Interface web em Vue 3, TypeScript, Vite e Vue Router.
 
 [Visão geral](../README.md) · [Arquitetura](../docs/arquitetura.md) · [Contrato da API](../docs/api.md)
 
+[Instalação local completa](../docs/instalacao-local.md)
+
 ## Execução local
 
 Requisitos: Node.js 22.12 ou superior (preferencialmente LTS) e npm.
@@ -28,7 +30,7 @@ O Vite encaminha requisições `/api` ao backend local em http://localhost:8080 
 
 ## Estado atual
 
-A estrutura inicial e as três rotas estão implementadas. As três telas estão integradas à API.
+As três telas estão implementadas e integradas à API. A validação local da etapa de exclusões aprovou 64 testes, lint, formatação, TypeScript e build.
 
 ## Layout e testes
 
@@ -38,7 +40,7 @@ Execute `npm test` para os testes unitários de componentes (Vitest, Vue Test Ut
 
 ## Cliente HTTP
 
-Os serviços tipados cobrem as 13 operações do contrato REST. As requisições usam Fetch e caminhos relativos `/api/v1`; os filtros usam URLSearchParams. `ErroApi` preserva o status HTTP e os detalhes de negócio (campos e IDs), distingue falha de rede e resposta inválida e não oculta cancelamentos ou 404. A tipagem descreve o contrato, sem validação estrutural de JSON em runtime. Os testes simulam Fetch; a integração real será validada com as telas e o PostgreSQL.
+Os serviços tipados cobrem as 17 operações do contrato REST. As requisições usam Fetch e caminhos relativos `/api/v1`; os filtros usam URLSearchParams. `ErroApi` preserva o status HTTP e os detalhes de negócio (campos e IDs), distingue falha de rede e resposta inválida e não oculta cancelamentos ou 404. A tipagem descreve o contrato, sem validação estrutural de JSON em runtime. Os testes simulam Fetch; a integração real pode ser exercitada com as telas e o PostgreSQL.
 
 ## Segurança das dependências
 
@@ -54,7 +56,11 @@ A montagem permite selecionar integrantes existentes por ID, sem limite fixo de 
 
 ## Consultas
 
-A tela oferece as sete operações REST, com data obrigatória para time da data e limites opcionais inclusivos nas demais. O composable cancela consultas obsoletas e distingue ausência de resultado de falhas HTTP. Os cálculos permanecem no backend. Os testes simulam os serviços; a integração real será validada na etapa de infraestrutura.
+A tela oferece as sete operações REST, com data obrigatória para time da data e limites opcionais inclusivos nas demais. O composable cancela consultas obsoletas e distingue ausência de resultado de falhas HTTP. Os cálculos permanecem no backend. Os testes simulam os serviços; a integração real pode ser exercitada no ambiente local.
+
+## Exclusões
+
+O componente `AppDelete` centraliza a confirmação das exclusões. É possível excluir integrantes sem vínculos, escalações e clubes (todas as escalações do nome informado). O botão **Limpar tudo** remove os registros do banco conectado, preservando seu esquema. Use somente dados fictícios na demonstração compartilhada.
 
 ## Docker
 

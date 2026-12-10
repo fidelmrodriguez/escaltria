@@ -38,7 +38,7 @@ SELECT version, description, success FROM flyway_schema_history ORDER BY install
 SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name;
 ```
 
-A migração V1 deve estar aprovada e as tabelas `integrante`, `time_escalado` e `composicao_time` devem existir. A validação de cadastros e persistência após reinício será realizada antes da entrega. O ambiente Docker continua independente do Neon.
+A migração V1 deve estar aprovada e as tabelas `integrante`, `time_escalado` e `composicao_time` devem existir. Cadastros e consultas foram exercitados na demonstração publicada. Para verificar persistência após reinício, repita o cenário de avaliação em um ambiente isolado. O ambiente Docker continua independente do Neon.
 
 Ao encerrar a API com Ctrl+C, remova as variáveis da sessão se não forem mais necessárias:
 

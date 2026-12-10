@@ -144,7 +144,7 @@ Expanda uma operação, selecione **Try it out**, informe os parâmetros ou o JS
 e execute. Os cadastros POST alteram os dados da instância em uso.
 
 O contrato é versionado em [openapi.json](../backend/src/main/resources/static/openapi.json)
-e descreve as 13 operações, parâmetros, exemplos, respostas de sucesso e erros
+e descreve as 17 operações, parâmetros, exemplos, respostas de sucesso e erros
 de negócio previstos. Pode também ser importado em clientes compatíveis com
 OpenAPI. O Swagger UI é distribuído como WebJar pelo Maven, sem CDN nem validação
 remota; após o build, a interface não exige conexão com serviços externos.

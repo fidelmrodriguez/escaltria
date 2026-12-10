@@ -4,6 +4,8 @@ API REST em Java 21 e Spring Boot 4.0.10, com Maven Wrapper 3.9.9, Spring Data J
 
 [Visão geral](../README.md) · [API](../docs/api.md) · [Persistência](../docs/persistencia.md) · [Regras de negócio](../docs/regras-de-negocio.md)
 
+[Instalação local completa](../docs/instalacao-local.md)
+
 ## Organização
 
 Os pacotes originais `br.com.duxusdesafio` são preservados: `model` representa o domínio, `service` concentra os cadastros e análises, `persistence` implementa o acesso a dados e `web` expõe os contratos HTTP. As migrações ficam em `src/main/resources/db/migration`; os testes em `src/test`.
@@ -18,7 +20,7 @@ java -version
 .\mvnw.cmd -DskipTests package
 ```
 
-Em Linux/macOS, substitua `.\mvnw.cmd` por `bash mvnw`. Os testes usam HSQLDB em memória, migrações reais e contextos isolados. A última execução anterior à reorganização aprovou 142 testes.
+Em Linux/macOS, substitua `.\mvnw.cmd` por `bash mvnw`. Os testes usam HSQLDB em memória, migrações reais e contextos isolados. A execução local da etapa de exclusões aprovou 144 testes.
 
 ## Execução da API
 
@@ -44,5 +46,10 @@ Para publicar a API, consulte o [guia de hospedagem](../docs/deploy-backend.md).
 - `/api/v1/consultas`: sete operações estatísticas.
 - Swagger UI: `http://localhost:8080/api-docs/index.html`.
 - OpenAPI: `http://localhost:8080/openapi.json`.
+
+- `DELETE /api/v1/integrantes/{id}`: exclui integrante sem vínculo com escalações.
+- `DELETE /api/v1/times/{id}`: exclui escalação e composição.
+- `DELETE /api/v1/clubes?nome=...`: exclui as escalações do clube informado.
+- `DELETE /api/v1/dados`: limpa todos os registros, sem remover tabelas.
 
 Veja os exemplos, parâmetros e respostas em [docs/api.md](../docs/api.md).

@@ -1,5 +1,6 @@
 # Documentação do Escaltria
 
+- [Instalação local](instalacao-local.md): configuração completa com ou sem Docker.
 - [Roteiro de avaliação](avaliacao.md): cenário reproduzível, resultados esperados e rastreabilidade.
 - [Arquitetura](arquitetura.md): organização e integração das aplicações.
 - [API REST](api.md): operações, exemplos, erros e OpenAPI.

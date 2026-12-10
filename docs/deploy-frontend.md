@@ -25,4 +25,4 @@ O proxy `/api/*` encaminha requisições para `https://escaltria.fidelmrodriguez
 
 O backend gratuito pode entrar em repouso após 30 minutos. A primeira requisição pode demorar ou falhar por timeout enquanto a API inicia; aguarde e tente novamente. Não utilize dados pessoais reais na demonstração pública sem autenticação.
 
-A publicação do frontend e a validação do proxy ainda estão pendentes.
+A publicação no Netlify e o fluxo de cadastro e consulta foram validados na demonstração. Após alterações, repita as verificações acima.
