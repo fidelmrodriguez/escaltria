@@ -126,11 +126,15 @@ class ApiIntegracaoTest {
         time("Verde", "2026-03-15", ana);
         mvc.perform(delete(BASE + "integrantes/" + ana)).andExpect(status().isConflict());
         mvc.perform(delete(BASE + "integrantes/" + bia)).andExpect(status().isNoContent());
-        mvc.perform(delete(BASE + "clubes").param("nome", "Azul")).andExpect(status().isNoContent());
-        mvc.perform(get(BASE + "times")).andExpect(jsonPath("$.length()").value(1));
-        long id = jdbc.queryForObject("SELECT id FROM time_escalado", Long.class);
+        mvc.perform(delete(BASE + "clubes").param("nome", "Azul")).andExpect(status().isNotFound());
+        mvc.perform(get(BASE + "times")).andExpect(jsonPath("$.length()").value(3));
+        long id = jdbc.queryForObject("SELECT id FROM time_escalado WHERE data = DATE '2026-03-01'", Long.class);
         mvc.perform(delete(BASE + "times/" + id)).andExpect(status().isNoContent());
         mvc.perform(delete(BASE + "times/" + id)).andExpect(status().isNotFound());
+        mvc.perform(get(BASE + "times")).andExpect(jsonPath("$.length()").value(2));
+        for (Long restante : jdbc.queryForList("SELECT id FROM time_escalado", Long.class)) {
+            mvc.perform(delete(BASE + "times/" + restante)).andExpect(status().isNoContent());
+        }
         mvc.perform(delete(BASE + "integrantes/" + ana)).andExpect(status().isNoContent());
     }
 

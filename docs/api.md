@@ -144,7 +144,7 @@ Expanda uma operação, selecione **Try it out**, informe os parâmetros ou o JS
 e execute. Os cadastros POST alteram os dados da instância em uso.
 
 O contrato é versionado em [openapi.json](../backend/src/main/resources/static/openapi.json)
-e descreve as 17 operações, parâmetros, exemplos, respostas de sucesso e erros
+e descreve as 16 operações, parâmetros, exemplos, respostas de sucesso e erros
 de negócio previstos. Pode também ser importado em clientes compatíveis com
 OpenAPI. O Swagger UI é distribuído como WebJar pelo Maven, sem CDN nem validação
 remota; após o build, a interface não exige conexão com serviços externos.
@@ -163,7 +163,6 @@ Execução isolada no Windows (dentro de `backend/`): `.\mvnw.cmd -Dtest=ApiDocu
 
 - `DELETE /api/v1/integrantes/{id}`: exclui integrante sem vínculos; retorna 409 se vinculado.
 - `DELETE /api/v1/times/{id}`: exclui escalação e sua composição.
-- `DELETE /api/v1/clubes?nome=...`: exclui as escalações do clube informado, preservando integrantes.
 - `DELETE /api/v1/dados`: limpa os registros das três tabelas em uma transação, preservando o esquema.
 
 Sucesso: HTTP 204. Registro inexistente: HTTP 404 nas exclusões individuais. A demonstração pública compartilha dados entre visitantes; as ações exigem confirmação na interface, mas não constituem controle de acesso.

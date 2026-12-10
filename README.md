@@ -13,7 +13,7 @@
 | Área | Situação |
 | --- | --- |
 | Integrantes | Cadastro, listagem e exclusão na interface; consulta individual via API |
-| Escalações | Cadastro transacional com quantidade variável de integrantes, listagem, consulta individual e exclusão de escalações e clubes |
+| Escalações | Cadastro transacional com quantidade variável de integrantes, listagem, consulta individual e exclusão de escalações |
 | Limpeza geral | Exclusão confirmada dos registros, preservando tabelas e migrações |
 | Análises | Sete consultas em Java, com filtros de data e período conforme a operação |
 | Documentação HTTP | OpenAPI 3.0.3 e Swagger UI |

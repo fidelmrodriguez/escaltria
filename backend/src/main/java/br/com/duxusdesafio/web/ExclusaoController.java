@@ -37,13 +37,6 @@ public class ExclusaoController {
         exigirRegistro(jdbc.update("DELETE FROM time_escalado WHERE id = ?", id));
     }
 
-    @DeleteMapping("/clubes")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Transactional
-    public void clube(@RequestParam String nome) {
-        exigirRegistro(jdbc.update("DELETE FROM time_escalado WHERE nome_do_clube = ?", nome));
-    }
-
     @DeleteMapping("/dados")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Transactional

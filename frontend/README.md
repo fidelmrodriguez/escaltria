@@ -40,7 +40,7 @@ Execute `npm test` para os testes unitários de componentes (Vitest, Vue Test Ut
 
 ## Cliente HTTP
 
-Os serviços tipados cobrem as 17 operações do contrato REST. As requisições usam Fetch e caminhos relativos `/api/v1`; os filtros usam URLSearchParams. `ErroApi` preserva o status HTTP e os detalhes de negócio (campos e IDs), distingue falha de rede e resposta inválida e não oculta cancelamentos ou 404. A tipagem descreve o contrato, sem validação estrutural de JSON em runtime. Os testes simulam Fetch; a integração real pode ser exercitada com as telas e o PostgreSQL.
+Os serviços tipados cobrem as 16 operações do contrato REST. As requisições usam Fetch e caminhos relativos `/api/v1`; os filtros usam URLSearchParams. `ErroApi` preserva o status HTTP e os detalhes de negócio (campos e IDs), distingue falha de rede e resposta inválida e não oculta cancelamentos ou 404. A tipagem descreve o contrato, sem validação estrutural de JSON em runtime. Os testes simulam Fetch; a integração real pode ser exercitada com as telas e o PostgreSQL.
 
 ## Segurança das dependências
 
@@ -60,7 +60,7 @@ A tela oferece as sete operações REST, com data obrigatória para time da data
 
 ## Exclusões
 
-O componente `AppDelete` centraliza a confirmação das exclusões. É possível excluir integrantes sem vínculos, escalações e clubes (todas as escalações do nome informado). O botão **Limpar tudo** remove os registros do banco conectado, preservando seu esquema. Use somente dados fictícios na demonstração compartilhada.
+O componente `AppDelete` centraliza a confirmação das exclusões. É possível excluir integrantes sem vínculos, escalações individuais. O botão **Limpar tudo** remove os registros do banco conectado, preservando seu esquema. Use somente dados fictícios na demonstração compartilhada.
 
 ## Docker
 

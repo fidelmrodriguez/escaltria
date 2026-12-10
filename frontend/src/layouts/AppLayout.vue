@@ -16,13 +16,15 @@ const versao = ref(0)
       </div>
       <span class="nav-caption">ESPAÇO DE TRABALHO</span>
       <AppNavigation />
-      <AppDelete
-        label="Limpar tudo"
-        caminho="/dados"
-        aviso="Apagar TODOS os integrantes e escalações do banco compartilhado? Esta ação é irreversível."
-        texto="Limpar tudo"
-        @excluido="versao++"
-      />
+      <div class="sidebar-actions">
+        <AppDelete
+          label="Limpar tudo"
+          caminho="/dados"
+          aviso="Apagar TODOS os integrantes e escalações do banco compartilhado? Esta ação é irreversível."
+          texto="Limpar tudo"
+          @excluido="versao++"
+        />
+      </div>
       <div class="sidebar-note">
         <strong>Planeje. Escale. Analise.</strong
         ><small>Do cadastro ao histórico, em um só lugar.</small>
@@ -33,12 +35,14 @@ const versao = ref(0)
         <span>Workspace <span class="topbar-slash">/</span> Gestão de equipes</span
         ><span class="environment"><i /> Escaltria</span>
       </header>
-      <main id="conteudo" class="content" tabindex="-1">
-        <div :key="versao">
-          <slot />
-        </div>
-      </main>
-      <footer class="footer">Escaltria · Gestão de escalações</footer>
+      <div class="workspace-scroll">
+        <main id="conteudo" class="content" tabindex="-1">
+          <div :key="versao">
+            <slot />
+          </div>
+        </main>
+        <footer class="footer">Escaltria · Gestão de escalações</footer>
+      </div>
     </div>
   </div>
 </template>

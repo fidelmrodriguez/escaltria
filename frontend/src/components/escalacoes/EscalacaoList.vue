@@ -44,7 +44,10 @@ const { query, filtered } = useSearch(
           <strong>{{ time.clube }}</strong>
         </td>
         <td>
-          <span class="tag">{{ time.integrantes.length }} integrantes</span>
+          <span class="tag"
+            >{{ time.integrantes.length }}
+            {{ time.integrantes.length === 1 ? 'integrante' : 'integrantes' }}</span
+          >
           <ul class="composition-list">
             <li v-for="i in time.integrantes" :key="i.id">
               {{ i.nome }} — {{ i.funcao }} (#{{ i.id }})
@@ -56,13 +59,6 @@ const { query, filtered } = useSearch(
             :label="`Excluir escalação ${time.clube} de ${time.data}`"
             :caminho="`/times/${time.id}`"
             aviso="Excluir esta escalação definitivamente?"
-            @excluido="emit('excluido')"
-          />
-          <AppDelete
-            :label="`Excluir clube ${time.clube}`"
-            :caminho="`/clubes?nome=${encodeURIComponent(time.clube)}`"
-            :aviso="`Excluir todas as escalações do clube ${time.clube}? Os integrantes serão preservados.`"
-            texto="Clube"
             @excluido="emit('excluido')"
           />
         </td>

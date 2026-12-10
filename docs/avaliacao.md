@@ -34,7 +34,7 @@ Experimente também um período sem registros, um intervalo invertido e uma segu
 
 ## Exclusões (somente em ambiente local descartável)
 
-Após validar as consultas e a persistência, tente excluir Ana: a API deve rejeitar a operação enquanto houver vínculos. Exclua uma escalação e confira que seus integrantes continuam cadastrados. Exclua o clube Azul e confira que suas escalações desaparecem, preservando as dos demais clubes. Use **Limpar tudo**, confirme e verifique que integrantes, escalações e consultas ficam vazios. Cadastre um novo integrante para confirmar que a estrutura permanece funcional.
+Após validar as consultas e a persistência, tente excluir Ana: a API deve rejeitar a operação enquanto houver vínculos. Exclua uma escalação e confira que seus integrantes continuam cadastrados. Confira que as demais escalações permanecem intactas. O clube é um atributo histórico, não um cadastro independente. Use **Limpar tudo**, confirme e verifique que integrantes, escalações e consultas ficam vazios. Cadastre um novo integrante para confirmar que a estrutura permanece funcional.
 
 ## Rastreabilidade dos requisitos
 

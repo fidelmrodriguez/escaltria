@@ -138,6 +138,6 @@ O último resultado local da etapa de exclusões foi 144 testes Java e 64 testes
 
 ## 6. Dados e exclusões
 
-Use dados fictícios. A exclusão de integrante vinculado é rejeitada; excluir escalações ou clubes preserva os integrantes. **Limpar tudo** remove os registros do banco conectado, mas não as tabelas nem o histórico Flyway. A demonstração pública é compartilhada e não tem autenticação: qualquer visitante pode alterar ou excluir os registros. Prefira o ambiente local para avaliações reproduzíveis.
+Use dados fictícios. A exclusão de integrante vinculado é rejeitada; excluir escalações preserva os integrantes. **Limpar tudo** remove os registros do banco conectado, mas não as tabelas nem o histórico Flyway. A demonstração pública é compartilhada e não tem autenticação: qualquer visitante pode alterar ou excluir os registros. Prefira o ambiente local para avaliações reproduzíveis.
 
 [Voltar ao README](../README.md) · [Backend](../backend/README.md) · [Frontend](../frontend/README.md)

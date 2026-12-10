@@ -624,37 +624,6 @@
         }
       }
     },
-    "/api/v1/clubes": {
-      "delete": {
-        "tags": [
-          "Gestão de dados"
-        ],
-        "operationId": "excluirClube",
-        "summary": "Excluir escalações do clube",
-        "description": "Exclui todas as escalações do clube informado, preservando integrantes.",
-        "responses": {
-          "204": {
-            "description": "Exclusão concluída."
-          },
-          "400": {
-            "$ref": "#/components/responses/ParametroInvalido"
-          },
-          "404": {
-            "$ref": "#/components/responses/NaoEncontrado"
-          }
-        },
-        "parameters": [
-          {
-            "name": "nome",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ]
-      }
-    },
     "/api/v1/dados": {
       "delete": {
         "tags": [

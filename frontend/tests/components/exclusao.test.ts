@@ -1,11 +1,23 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import AppDelete from '../../src/components/ui/AppDelete.vue'
+import EscalacaoList from '../../src/components/escalacoes/EscalacaoList.vue'
 import * as api from '../../src/services/api'
 
 afterEach(() => vi.restoreAllMocks())
 
 describe('Exclusão de registros', () => {
+  it('apresenta apenas uma ação de exclusão por escalação', () => {
+    const wrapper = mount(EscalacaoList, {
+      props: {
+        escalacoes: [{ id: 1, clube: 'Azul', data: '2026-03-01', integrantes: [] }],
+      },
+    })
+    const actions = wrapper.findAll('tbody button')
+    expect(actions).toHaveLength(1)
+    expect(actions[0].attributes('aria-label')).toContain('Excluir escalação')
+    wrapper.unmount()
+  })
   it('não exclui quando a confirmação é cancelada', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(false)
     const requisitar = vi.spyOn(api, 'requisitar')

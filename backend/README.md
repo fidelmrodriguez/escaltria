@@ -49,7 +49,6 @@ Para publicar a API, consulte o [guia de hospedagem](../docs/deploy-backend.md).
 
 - `DELETE /api/v1/integrantes/{id}`: exclui integrante sem vínculo com escalações.
 - `DELETE /api/v1/times/{id}`: exclui escalação e composição.
-- `DELETE /api/v1/clubes?nome=...`: exclui as escalações do clube informado.
 - `DELETE /api/v1/dados`: limpa todos os registros, sem remover tabelas.
 
 Veja os exemplos, parâmetros e respostas em [docs/api.md](../docs/api.md).
