@@ -4,6 +4,7 @@ defineProps<{ title: string; description: string }>()
 
 <template>
   <header class="page-header">
+    <span class="eyebrow">GESTÃO DE EQUIPES</span>
     <h1>{{ title }}</h1>
     <p>{{ description }}</p>
   </header>

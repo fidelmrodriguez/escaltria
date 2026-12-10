@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import AppPanel from '../components/ui/AppPanel.vue'
+import AppButton from '../components/ui/AppButton.vue'
+import AppFeedback from '../components/ui/AppFeedback.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import EscalacaoForm from '../components/escalacoes/EscalacaoForm.vue'
 import EscalacaoList from '../components/escalacoes/EscalacaoList.vue'
@@ -26,17 +29,20 @@ const {
       description="Monte times selecionando integrantes cadastrados e consulte o histórico."
     />
     <div class="feature-grid">
-      <section class="panel" aria-labelledby="esc-cadastro">
-        <h2 id="esc-cadastro">Nova escalação</h2>
-        <p v-if="carregandoIntegrantes" role="status">Carregando integrantes…</p>
-        <div v-if="erroIntegrantes" class="feedback feedback-error" role="alert">
-          {{ erroIntegrantes }}
-          <button type="button" class="button-secondary" @click="carregarIntegrantes">
-            Tentar novamente
-          </button>
-        </div>
-        <p v-if="erroCadastro" class="feedback feedback-error" role="alert">{{ erroCadastro }}</p>
-        <p v-if="sucesso" class="feedback feedback-success" role="status">{{ sucesso }}</p>
+      <AppPanel title="Nova escalação">
+        <AppFeedback
+          v-if="carregandoIntegrantes"
+          kind="loading"
+          message="Carregando integrantes…"
+          detail="O primeiro acesso pode levar alguns instantes."
+        />
+        <AppFeedback v-if="erroIntegrantes" kind="error" :message="erroIntegrantes"
+          ><AppButton variant="secondary" @click="carregarIntegrantes"
+            >Tentar novamente</AppButton
+          ></AppFeedback
+        >
+        <AppFeedback v-if="erroCadastro" kind="error" :message="erroCadastro" />
+        <AppFeedback v-if="sucesso" kind="success" :message="sucesso" />
         <EscalacaoForm
           :integrantes="integrantes"
           :salvando="salvando"
@@ -44,21 +50,26 @@ const {
           :campos="campos"
           :cadastrar="cadastrar"
         />
-      </section>
-      <section class="panel" aria-labelledby="esc-lista" :aria-busy="carregando">
-        <div class="panel-heading">
-          <h2 id="esc-lista">Escalações cadastradas</h2>
-          <button type="button" class="button-secondary" :disabled="carregando" @click="carregar">
-            Atualizar
-          </button>
-        </div>
-        <p v-if="carregando" role="status">Carregando escalações…</p>
-        <div v-else-if="erroLista" class="feedback feedback-error" role="alert">
-          {{ erroLista }}
-          <button type="button" class="button-secondary" @click="carregar">Tentar novamente</button>
-        </div>
+      </AppPanel>
+      <AppPanel title="Escalações cadastradas" :aria-busy="carregando"
+        ><template #actions
+          ><AppButton variant="secondary" icon="refresh" :busy="carregando" @click="carregar"
+            >Atualizar</AppButton
+          ></template
+        >
+        <AppFeedback
+          v-if="carregando"
+          kind="loading"
+          message="Carregando escalações…"
+          detail="O primeiro acesso pode levar alguns instantes."
+        />
+        <AppFeedback v-else-if="erroLista" kind="error" :message="erroLista"
+          ><AppButton variant="secondary" @click="carregar"
+            >Tentar novamente</AppButton
+          ></AppFeedback
+        >
         <EscalacaoList v-else :escalacoes="escalacoes" />
-      </section>
+      </AppPanel>
     </div>
   </section>
 </template>

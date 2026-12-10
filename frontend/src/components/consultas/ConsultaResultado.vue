@@ -1,27 +1,61 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { ResultadoConsulta } from '../../composables/useConsultas'
-defineProps<{
+import AppPanel from '../ui/AppPanel.vue'
+import AppFeedback from '../ui/AppFeedback.vue'
+const props = defineProps<{
   resultado: ResultadoConsulta | null
   erro: string
   vazio: boolean
   carregando: boolean
 }>()
+const maximo = computed(() =>
+  Math.max(
+    1,
+    ...(props.resultado?.contagem ? props.resultado.linhas.map((l) => Number(l.valor)) : []),
+  ),
+)
 </script>
 <template>
-  <section class="panel" :aria-busy="carregando">
-    <h2>Resultado</h2>
-    <p v-if="erro" class="feedback feedback-error" role="alert">{{ erro }}</p>
-    <p v-else-if="carregando" role="status">Consultando histórico…</p>
-    <p v-else-if="vazio" role="status">Nenhum resultado encontrado.</p>
-    <div v-else-if="resultado" role="status">
+  <AppPanel
+    title="Resultado"
+    description="Informações calculadas pelo backend a partir do histórico."
+    :aria-busy="carregando"
+  >
+    <AppFeedback v-if="erro" kind="error" :message="erro" />
+    <AppFeedback
+      v-else-if="carregando"
+      kind="loading"
+      message="Consultando histórico…"
+      detail="O primeiro acesso pode levar alguns instantes."
+    />
+    <AppFeedback
+      v-else-if="vazio"
+      kind="empty"
+      message="Nenhum resultado encontrado."
+      detail="Tente selecionar outro período ou data."
+    />
+    <div v-else-if="resultado" role="status" class="result-content">
       <h3>{{ resultado.titulo }}</h3>
       <dl class="consulta-resultados">
-        <div v-for="(linha, indice) in resultado.linhas" :key="indice">
+        <div
+          v-for="(linha, indice) in resultado.linhas"
+          :key="indice"
+          :class="{ 'count-result': resultado.contagem }"
+        >
           <dt>{{ linha.rotulo }}</dt>
           <dd>{{ linha.valor }}</dd>
+          <dd v-if="resultado.contagem" class="bar-track" aria-hidden="true">
+            <span :style="{ width: (Number(linha.valor) / maximo) * 100 + '%' }" />
+          </dd>
         </div>
       </dl>
     </div>
-    <p v-else>Selecione uma consulta e informe os parâmetros.</p>
-  </section>
+    <AppFeedback
+      v-else
+      kind="empty"
+      message="Selecione uma consulta e informe os parâmetros."
+      detail="O resultado aparecerá aqui assim que a consulta for concluída."
+    />
+  </AppPanel>
 </template>

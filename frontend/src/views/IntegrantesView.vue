@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import AppPanel from '../components/ui/AppPanel.vue'
+import AppButton from '../components/ui/AppButton.vue'
+import AppFeedback from '../components/ui/AppFeedback.vue'
 import PageHeader from '../components/common/PageHeader.vue'
 import IntegranteForm from '../components/integrantes/IntegranteForm.vue'
 import IntegranteList from '../components/integrantes/IntegranteList.vue'
@@ -22,26 +25,30 @@ const {
       description="Cadastre os integrantes que poderão compor suas escalações."
     />
     <div class="feature-grid">
-      <section class="panel" aria-labelledby="cadastro-titulo">
-        <h2 id="cadastro-titulo">Novo integrante</h2>
-        <p v-if="erroCadastro" class="feedback feedback-error" role="alert">{{ erroCadastro }}</p>
-        <p v-if="sucesso" class="feedback feedback-success" role="status">{{ sucesso }}</p>
+      <AppPanel title="Novo integrante">
+        <AppFeedback v-if="erroCadastro" kind="error" :message="erroCadastro" />
+        <AppFeedback v-if="sucesso" kind="success" :message="sucesso" />
         <IntegranteForm :salvando="salvando" :campos="campos" :cadastrar="cadastrar" />
-      </section>
-      <section class="panel" aria-labelledby="lista-titulo" :aria-busy="carregando">
-        <div class="panel-heading">
-          <h2 id="lista-titulo">Integrantes cadastrados</h2>
-          <button type="button" class="button-secondary" :disabled="carregando" @click="carregar">
-            Atualizar
-          </button>
-        </div>
-        <p v-if="carregando" role="status">Carregando integrantes…</p>
-        <div v-else-if="erroLista" class="feedback feedback-error" role="alert">
-          {{ erroLista }}
-          <button type="button" class="button-secondary" @click="carregar">Tentar novamente</button>
-        </div>
+      </AppPanel>
+      <AppPanel title="Integrantes cadastrados" :aria-busy="carregando"
+        ><template #actions
+          ><AppButton variant="secondary" icon="refresh" :busy="carregando" @click="carregar"
+            >Atualizar</AppButton
+          ></template
+        >
+        <AppFeedback
+          v-if="carregando"
+          kind="loading"
+          message="Carregando integrantes…"
+          detail="O primeiro acesso pode levar alguns instantes."
+        />
+        <AppFeedback v-else-if="erroLista" kind="error" :message="erroLista"
+          ><AppButton variant="secondary" @click="carregar"
+            >Tentar novamente</AppButton
+          ></AppFeedback
+        >
         <IntegranteList v-else :integrantes="integrantes" />
-      </section>
+      </AppPanel>
     </div>
   </section>
 </template>

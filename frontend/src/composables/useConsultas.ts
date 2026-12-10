@@ -13,6 +13,7 @@ export const operacoes = [
 ] as const
 export type Operacao = (typeof operacoes)[number][0]
 export interface ResultadoConsulta {
+  contagem?: boolean
   titulo: string
   linhas: { rotulo: string; valor: string }[]
 }
@@ -107,6 +108,7 @@ export function useConsultas() {
       if (!vazio.value)
         resultado.value = {
           titulo: operacoes.find((o) => o[0] === operacao)?.[1] ?? operacao,
+          contagem: operacao === 'contagemDeClubesNoPeriodo' || operacao === 'contagemPorFuncao',
           linhas,
         }
     } catch (e) {

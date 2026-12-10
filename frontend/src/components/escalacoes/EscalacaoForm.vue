@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import AppFeedback from '../ui/AppFeedback.vue'
+import AppButton from '../ui/AppButton.vue'
+import AppField from '../ui/AppField.vue'
+
+import AppSearch from '../ui/AppSearch.vue'
+import AppAvatar from '../ui/AppAvatar.vue'
+import { useSearch } from '../../composables/useSearch'
 import { computed, ref } from 'vue'
 import type { Integrante } from '../../types/integrante'
 import type { EscalacaoRequest } from '../../types/escalacao'
@@ -9,6 +16,10 @@ const props = defineProps<{
   campos: Record<string, string>
   cadastrar: (dados: EscalacaoRequest) => Promise<boolean>
 }>()
+const { query, filtered } = useSearch(
+  () => props.integrantes,
+  (i) => i.nome + ' ' + i.funcao,
+)
 const clube = ref('')
 const data = ref('')
 const ids = ref<number[]>([])
@@ -43,46 +54,52 @@ async function enviar() {
 </script>
 <template>
   <form class="form-stack" @submit.prevent="enviar">
-    <p v-if="erroLocal" class="feedback feedback-error" role="alert">{{ erroLocal }}</p>
+    <AppFeedback v-if="erroLocal" kind="error" :message="erroLocal" />
     <fieldset class="form-fields" :disabled="salvando">
-      <div class="field">
-        <label for="esc-clube">Clube</label
+      <AppField id="esc-clube" label="Clube" :error="campos.clube" v-slot="{ describedBy, invalid }"
         ><input
           id="esc-clube"
           v-model="clube"
           required
           maxlength="120"
-          :aria-invalid="!!campos.clube"
-          :aria-describedby="campos.clube ? 'esc-clube-erro' : undefined"
-        /><small v-if="campos.clube" id="esc-clube-erro" class="field-error">{{
-          campos.clube
-        }}</small>
-      </div>
-      <div class="field">
-        <label for="esc-data">Data</label
+          :aria-invalid="invalid"
+          :aria-describedby="describedBy"
+        />
+      </AppField>
+      <AppField id="esc-data" label="Data" :error="campos.data" v-slot="{ describedBy, invalid }"
         ><input
           id="esc-data"
           v-model="data"
           type="date"
           required
-          :aria-invalid="!!campos.data"
-          :aria-describedby="campos.data ? 'esc-data-erro' : undefined"
-        /><small v-if="campos.data" id="esc-data-erro" class="field-error">{{ campos.data }}</small>
-      </div>
+          :aria-invalid="invalid"
+          :aria-describedby="describedBy"
+        />
+      </AppField>
       <fieldset class="member-picker" :disabled="indisponivel">
         <legend>Integrantes ({{ selecionados.length }} selecionados)</legend>
         <p v-if="!integrantes.length">
           Nenhum integrante disponível. Cadastre integrantes primeiro.
         </p>
-        <label v-for="integrante in integrantes" :key="integrante.id" class="member-option">
+        <AppSearch v-if="integrantes.length" v-model="query" label="Buscar integrante" />
+        <p v-if="integrantes.length && !filtered.length">Nenhum integrante encontrado.</p>
+        <label v-for="integrante in filtered" :key="integrante.id" class="member-option">
           <input v-model="ids" type="checkbox" :value="integrante.id" />
-          <span>{{ integrante.nome }} — {{ integrante.funcao }} (#{{ integrante.id }})</span>
+          <AppAvatar :name="integrante.nome" /><span
+            ><strong>{{ integrante.nome }}</strong
+            ><small>{{ integrante.funcao }} (#{{ integrante.id }})</small></span
+          >
         </label>
         <small v-if="campos.idsIntegrantes" class="field-error">{{ campos.idsIntegrantes }}</small>
       </fieldset>
-      <button class="button-primary" type="submit" :disabled="indisponivel || !integrantes.length">
+      <AppButton
+        icon="plus"
+        :busy="salvando"
+        type="submit"
+        :disabled="indisponivel || !integrantes.length"
+      >
         {{ salvando ? 'Cadastrando…' : 'Cadastrar escalação' }}
-      </button>
+      </AppButton>
     </fieldset>
   </form>
 </template>

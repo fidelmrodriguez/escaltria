@@ -59,3 +59,12 @@ A tela oferece as sete operações REST, com data obrigatória para time da data
 ## Docker
 
 O Dockerfile gera o bundle com Node 22 e o serve com Nginx. O proxy `/api/` encaminha para o serviço backend do Compose antes do fallback da SPA. Consulte as instruções na raiz.
+
+### Componentes compartilhados
+
+Os componentes em `src/components/ui` centralizam botões, ícones, painéis,
+campos, mensagens de estado, busca, avatares e tabelas. Props tipadas, slots,
+`defineModel` e `useId` mantêm os contratos explícitos e a acessibilidade.
+O composable `useSearch` filtra somente os registros já carregados, sem
+alterar os dados nem gerar requisições adicionais. As análises continuam
+sendo realizadas no backend; as barras de contagem são apenas representação visual.
