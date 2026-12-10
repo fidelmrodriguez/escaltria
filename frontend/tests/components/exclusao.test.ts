@@ -15,6 +15,7 @@ describe('Exclusão de registros', () => {
     })
     const actions = wrapper.findAll('.record-card button')
     expect(actions).toHaveLength(1)
+    expect(wrapper.findAll('.desktop-records tbody tr button')).toHaveLength(1)
     expect(actions[0].attributes('aria-label')).toContain('Excluir escalação')
     wrapper.unmount()
   })

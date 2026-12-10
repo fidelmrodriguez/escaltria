@@ -950,9 +950,9 @@ body,
   }
 }
 
-/* Cards de registros: sem largura mínima de tabela ou rolagem horizontal. */
+/* Cards apenas em telas estreitas; tabelas nas demais. */
 .record-grid {
-  display: grid;
+  display: none;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 12px;
   padding: 0;
@@ -970,7 +970,7 @@ body,
 }
 .record-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
@@ -1001,8 +1001,16 @@ body,
 .record-composition li + li {
   margin-top: 6px;
 }
-@media (max-width: 600px) {
+.desktop-records .data-table td:last-child,
+.desktop-records .data-table th:last-child {
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .desktop-records {
+    display: none;
+  }
   .record-grid {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
 }

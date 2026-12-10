@@ -54,6 +54,8 @@ describe('Componentes compartilhados', () => {
     })
     await w.get('input[type=search]').setValue('defesa')
     expect(w.findAll('.record-grid > .record-card')).toHaveLength(1)
+    expect(w.findAll('.desktop-records tbody tr')).toHaveLength(1)
+    expect(w.get('.desktop-records tbody').text()).toContain('Ana')
     expect(w.get('.record-card').text()).toContain('Ana')
     expect(w.get('.record-card').text()).not.toContain('João')
     await w.get('input[type=search]').setValue('inexistente')
