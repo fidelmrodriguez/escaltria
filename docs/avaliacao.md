@@ -46,7 +46,7 @@ Após validar as consultas e a persistência, tente excluir Ana: a API deve reje
 | Cadastro de integrantes e times | Serviços transacionais, controllers REST e telas Vue |
 | API das sete consultas | [Contrato HTTP](api.md) e Swagger UI |
 | Três telas funcionais | Integrantes, Escalações e Consultas |
-| Testes automatizados | 144 testes backend e 64 frontend (208 no total); integração Compose |
+| Testes automatizados | 144 testes backend e 68 frontend (212 no total), incluindo três testes do store Pinia; integração Compose |
 | Evolução incremental | Histórico Git e workflows de CI |
 
 ## Verificação automatizada

@@ -122,7 +122,7 @@ npm ci
 npm run check
 ```
 
-O último resultado local da etapa de exclusões foi 144 testes Java e 64 testes frontend (208 ao todo), além de lint, formatação, tipos e build. Para validação funcional, siga o [roteiro de avaliação](avaliacao.md). O [workflow Compose](ci.md) também exercita as consultas e persistência.
+As últimas validações locais aprovaram 144 testes Java e 68 testes frontend (212 ao todo), incluindo três testes do store Pinia, além de lint, formatação, tipos e build. Para validação funcional, siga o [roteiro de avaliação](avaliacao.md). O [workflow Compose](ci.md) também exercita as consultas e persistência.
 
 ## 5. Solução de problemas
 

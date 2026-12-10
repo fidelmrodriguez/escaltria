@@ -1,6 +1,6 @@
 # Escaltria — Frontend
 
-Interface web em Vue 3, TypeScript, Vite e Vue Router.
+Interface web em Vue 3, TypeScript, Vite, Vue Router e Pinia 3.0.4.
 
 [Visão geral](../README.md) · [Arquitetura](../docs/arquitetura.md) · [Contrato da API](../docs/api.md)
 
@@ -22,7 +22,7 @@ Acesse http://localhost:5173. O package-lock.json versionado permite instalaçõ
 
 ## Organização
 
-`src/views` contém as três telas iniciais; `src/router` define a navegação; `App.vue` é o componente raiz. Os diretórios `components` e `layouts` concentram a interface compartilhada; `services` e `types` concentram a comunicação HTTP e os contratos. Os composables concentram o estado e os fluxos das funcionalidades.
+`src/views` contém as três telas iniciais; `src/router` define a navegação; `App.vue` é o componente raiz. Os diretórios `components` e `layouts` concentram a interface compartilhada; `services` e `types` concentram a comunicação HTTP e os contratos. O diretório `stores` concentra o estado compartilhado; os composables coordenam os fluxos das funcionalidades e os estados locais.
 
 ## Integração
 
@@ -30,7 +30,7 @@ O Vite encaminha requisições `/api` ao backend local em http://localhost:8080 
 
 ## Estado atual
 
-As três telas estão implementadas e integradas à API. A validação local da etapa de exclusões aprovou 64 testes, lint, formatação, TypeScript e build.
+As três telas estão implementadas e integradas à API. A validação local da etapa de integração do Pinia aprovou 68 testes, lint, formatação, TypeScript e build.
 
 ## Layout e testes
 
@@ -86,4 +86,4 @@ O Pinia centraliza as listas de integrantes e escalações em `src/stores/dados.
 Os composables mantêm os estados de formulário, erros e carregamento locais.
 As telas continuam consultando a API ao entrar e após alterações; a API é a fonte
 oficial dos dados. A limpeza geral invalida respostas pendentes e esvazia o store.
-Não há persistência de dados no navegador.
+Não há persistência de dados no navegador. Os três testes específicos do store ficam em `tests/stores/dados.test.ts`.
