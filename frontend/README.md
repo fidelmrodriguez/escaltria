@@ -28,7 +28,7 @@ O Vite encaminha requisições `/api` ao backend local em http://localhost:8080 
 
 ## Estado atual
 
-A estrutura inicial e as três rotas estão implementadas. A tela de integrantes está integrada à API; escalações e consultas ainda são provisórias.
+A estrutura inicial e as três rotas estão implementadas. As telas de integrantes e escalações estão integradas à API; consultas ainda são provisórias.
 
 ## Layout e testes
 
@@ -47,3 +47,7 @@ Auditoria de 09/12/2026, após atualização de Vue, Vite, Vitest, Vue TSC e Vue
 ## Integrantes
 
 A tela permite cadastrar nome e função, listar integrantes por ID e atualizar a lista. Validações locais complementam as validações da API; erros preservam o formulário e uma falha na atualização da lista não invalida um cadastro bem-sucedido. Os testes simulam os serviços HTTP. Para validar a integração real, execute o backend com PostgreSQL conforme seu README.
+
+## Escalações
+
+A montagem permite selecionar integrantes existentes por ID, sem limite fixo de participantes. O formulário preserva os dados em caso de erro; conflitos de data são tratados pela API. A listagem apresenta a composição de cada time. Os testes simulam os serviços HTTP; a integração real depende do backend e PostgreSQL.

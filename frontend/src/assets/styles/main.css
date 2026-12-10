@@ -67,3 +67,8 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .data-table th { color: var(--muted); font-size: .85rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 950px) { .feature-grid { grid-template-columns: minmax(0, 1fr); } }
+.member-picker { border: 1px solid var(--border); border-radius: 7px; padding: 12px; min-width: 0; max-height: 280px; overflow-y: auto; }
+.member-picker legend { font-weight: 600; }
+.member-option { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; overflow-wrap: anywhere; }
+.member-option input { flex-shrink: 0; accent-color: var(--accent); }
+.composition-list { margin: 0; padding-left: 18px; }

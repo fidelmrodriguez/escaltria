@@ -47,10 +47,10 @@ Em Linux/macOS: `cd backend && bash mvnw clean test`.
 
 A suíte não exige PostgreSQL nem Docker. Para executar a API com PostgreSQL, consulte o [README do backend](backend/README.md). A documentação interativa estará em `http://localhost:8080/api-docs/index.html` quando a API estiver em execução.
 
-Para executar a estrutura inicial da interface, consulte o [README do frontend](frontend/README.md).
+Para executar a interface de cadastro de integrantes e escalações, consulte o [README do frontend](frontend/README.md).
 
 ## Documentação e estado do projeto
 
 Consulte o [índice de documentação](docs/README.md) para conhecer as decisões de negócio, persistência e contratos HTTP. Os sete métodos obrigatórios preservam as assinaturas propostas e processam os dados em Java, sem agregações SQL.
 
-O backend foi validado com 142 testes após a reorganização. A interface, a validação com PostgreSQL real, a infraestrutura, a CI e a publicação ainda serão concluídas. Não há URL pública de demonstração nesta etapa.
+O backend foi validado com 142 testes após a reorganização. A tela de consultas, a validação com PostgreSQL real, a infraestrutura, a CI e a publicação ainda serão concluídas. Não há URL pública de demonstração nesta etapa.
