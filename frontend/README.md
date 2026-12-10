@@ -20,7 +20,7 @@ Acesse http://localhost:5173. O package-lock.json versionado permite instalaçõ
 
 ## Organização
 
-`src/views` contém as três telas iniciais; `src/router` define a navegação; `App.vue` é o componente raiz. Os diretórios `components` e `layouts` concentram a interface compartilhada; `services` e `types` concentram a comunicação HTTP e os contratos. Os composables serão introduzidos com as funcionalidades.
+`src/views` contém as três telas iniciais; `src/router` define a navegação; `App.vue` é o componente raiz. Os diretórios `components` e `layouts` concentram a interface compartilhada; `services` e `types` concentram a comunicação HTTP e os contratos. Os composables concentram o estado e os fluxos das funcionalidades.
 
 ## Integração
 
@@ -28,11 +28,11 @@ O Vite encaminha requisições `/api` ao backend local em http://localhost:8080 
 
 ## Estado atual
 
-A estrutura inicial e as três rotas estão implementadas. As telas são provisórias, sem cadastros ou consultas funcionais. O layout, os testes de componentes e a camada HTTP estão implementados; a conexão das telas e seus estados será feita nos próximos commits.
+A estrutura inicial e as três rotas estão implementadas. A tela de integrantes está integrada à API; escalações e consultas ainda são provisórias.
 
 ## Layout e testes
 
-O layout compartilhado fica em `src/layouts/AppLayout.vue`, com navegação e cabeçalho de página em `src/components/common`. Os estilos globais e tokens visuais ficam em `src/assets/styles/main.css`. As telas utilizam componentes reutilizáveis; ainda não chamam os serviços HTTP.
+O layout compartilhado fica em `src/layouts/AppLayout.vue`, com navegação e cabeçalho de página em `src/components/common`. Os estilos globais e tokens visuais ficam em `src/assets/styles/main.css`. A tela de integrantes utiliza componentes reutilizáveis e o composable useIntegrantes para chamar os serviços HTTP.
 
 Execute `npm test` para os testes unitários de componentes (Vitest, Vue Test Utils e jsdom), ou `npm run test:watch` durante o desenvolvimento. Execute `npm run build` para verificar tipos e gerar o bundle. ESLint e Prettier serão configurados em incremento posterior.
 
@@ -43,3 +43,7 @@ Os serviços tipados cobrem as 13 operações do contrato REST. As requisições
 ## Segurança das dependências
 
 Auditoria de 09/12/2026, após atualização de Vue, Vite, Vitest, Vue TSC e Vue Test Utils: `npm audit --omit=dev` reportou zero vulnerabilidades; `npm audit` reportou quatro moderadas na cadeia de desenvolvimento de Vue Test Utils (js-beautify, editorconfig, glob e minimatch), sem altas ou críticas. Não foram aplicadas substituições transitivas forçadas. Reavaliar com `npm audit` antes da entrega; o resultado depende da base de avisos vigente.
+
+## Integrantes
+
+A tela permite cadastrar nome e função, listar integrantes por ID e atualizar a lista. Validações locais complementam as validações da API; erros preservam o formulário e uma falha na atualização da lista não invalida um cadastro bem-sucedido. Os testes simulam os serviços HTTP. Para validar a integração real, execute o backend com PostgreSQL conforme seu README.

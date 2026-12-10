@@ -8,11 +8,11 @@
 
 | Área | Situação |
 | --- | --- |
-| Integrantes | Cadastro, listagem e consulta individual via API |
+| Integrantes | Cadastro e listagem na interface; consulta individual via API |
 | Escalações | Cadastro transacional com quantidade variável de integrantes, listagem e consulta individual |
 | Análises | Sete consultas em Java, com filtros de data e período conforme a operação |
 | Documentação HTTP | OpenAPI 3.0.3 e Swagger UI |
-| Interface web | Estrutura inicial e três rotas; integração em desenvolvimento |
+| Interface web | Cadastro e listagem de integrantes; demais telas em desenvolvimento |
 
 ## Tecnologias
 
