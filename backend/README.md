@@ -33,6 +33,8 @@ $env:DB_PASSWORD = 'SUA_SENHA_LOCAL'
 
 Não versione credenciais. O Flyway aplica as migrações e o Hibernate valida o esquema. A validação completa em PostgreSQL real permanece prevista para a etapa de infraestrutura.
 
+Para a demonstração em nuvem, siga o [guia PostgreSQL no Neon](../docs/neon.md).
+
 ## Contratos HTTP
 
 - `/api/v1/integrantes`: cadastro e consultas de integrantes.

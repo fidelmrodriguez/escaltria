@@ -45,6 +45,10 @@ docker compose up --build -d
 
 Acesse http://localhost:5173 para a interface e http://localhost:8080/api-docs/index.html para o Swagger. Aguarde a inicialização da API e das migrações. Consulte `docker compose logs -f backend` em caso de dúvida. `docker compose down` encerra os serviços preservando o volume do banco; `docker compose down -v` apaga os dados locais. Não reutilize as credenciais de exemplo em produção.
 
+## Banco de dados da demonstração
+
+O PostgreSQL em nuvem será configurado conforme o [guia Neon](docs/neon.md), sem necessidade de instalar o banco localmente.
+
 ## Desenvolvimento local
 
 Com JDK 21 instalado, execute no PowerShell, a partir da raiz do repositório:
