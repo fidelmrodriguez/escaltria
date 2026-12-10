@@ -19,6 +19,7 @@
     "check": "npm run lint && npm run format:check && npm test && npm run build"
   },
   "dependencies": {
+    "pinia": "3.0.4",
     "vue": "3.5.47",
     "vue-router": "4.5.0"
   },

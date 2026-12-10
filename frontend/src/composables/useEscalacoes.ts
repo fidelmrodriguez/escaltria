@@ -1,13 +1,13 @@
+import { storeToRefs } from 'pinia'
+import { useDadosStore } from '../stores/dados'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { escalacaoService } from '../services/escalacaoService'
-import { integranteService } from '../services/integranteService'
 import { ErroApi } from '../services/api'
-import type { Escalacao, EscalacaoRequest } from '../types/escalacao'
-import type { Integrante } from '../types/integrante'
+import type { EscalacaoRequest } from '../types/escalacao'
 
 export function useEscalacoes() {
-  const integrantes = ref<Integrante[]>([])
-  const escalacoes = ref<Escalacao[]>([])
+  const store = useDadosStore()
+  const { integrantes, escalacoes } = storeToRefs(store)
   const carregandoIntegrantes = ref(false)
   const carregando = ref(false)
   const salvando = ref(false)
@@ -27,8 +27,7 @@ export function useEscalacoes() {
     carregandoIntegrantes.value = true
     erroIntegrantes.value = ''
     try {
-      const dados = await integranteService.listar(atual.signal)
-      if (!atual.signal.aborted) integrantes.value = dados
+      await store.carregarIntegrantes(atual.signal)
     } catch (erro) {
       if (!atual.signal.aborted)
         erroIntegrantes.value =
@@ -44,8 +43,7 @@ export function useEscalacoes() {
     carregando.value = true
     erroLista.value = ''
     try {
-      const dados = await escalacaoService.listar(atual.signal)
-      if (!atual.signal.aborted) escalacoes.value = dados
+      await store.carregarEscalacoes(atual.signal)
     } catch (erro) {
       if (!atual.signal.aborted)
         erroLista.value = erro instanceof Error ? erro.message : 'Falha ao listar escalações.'

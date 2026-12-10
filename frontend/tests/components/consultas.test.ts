@@ -1,3 +1,4 @@
+import { createPinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import ConsultasView from '../../src/views/ConsultasView.vue'
@@ -8,7 +9,7 @@ beforeEach(() => vi.spyOn(escalacaoService, 'listar').mockResolvedValue([]))
 afterEach(() => vi.restoreAllMocks())
 const ana = { id: 1, nome: 'Ana', funcao: 'Ataque' }
 async function executar(operacao: string, data = '2026-03-01') {
-  const w = mount(ConsultasView)
+  const w = mount(ConsultasView, { global: { plugins: [createPinia()] } })
   await w.get('select').setValue(operacao)
   if (operacao === 'timeDaData') await w.get('#consulta-data').setValue(data)
   await w.get('form').trigger('submit')
@@ -70,7 +71,7 @@ describe('Consultas', () => {
   })
   it('rejeita período invertido', async () => {
     const spy = vi.spyOn(consultaService, 'contagemPorFuncao')
-    const w = mount(ConsultasView)
+    const w = mount(ConsultasView, { global: { plugins: [createPinia()] } })
     await w.get('select').setValue('contagemPorFuncao')
     await w.get('#consulta-inicial').setValue('2026-04-01')
     await w.get('#consulta-final').setValue('2026-03-01')

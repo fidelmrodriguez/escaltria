@@ -3,7 +3,14 @@ import AppIcon from '../components/ui/AppIcon.vue'
 import AppNavigation from '../components/common/AppNavigation.vue'
 import AppDelete from '../components/ui/AppDelete.vue'
 import { ref } from 'vue'
+import { useDadosStore } from '../stores/dados'
+const store = useDadosStore()
 const versao = ref(0)
+
+function limparDados() {
+  store.limpar()
+  versao.value++
+}
 </script>
 
 <template>
@@ -22,7 +29,7 @@ const versao = ref(0)
           caminho="/dados"
           aviso="Apagar TODOS os integrantes e escalações do banco compartilhado? Esta ação é irreversível."
           texto="Limpar tudo"
-          @excluido="versao++"
+          @excluido="limparDados"
         />
       </div>
       <div class="sidebar-note">

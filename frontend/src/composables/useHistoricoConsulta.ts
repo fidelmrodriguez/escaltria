@@ -1,9 +1,10 @@
+import { storeToRefs } from 'pinia'
+import { useDadosStore } from '../stores/dados'
 import { onMounted, onUnmounted, ref } from 'vue'
-import { escalacaoService } from '../services/escalacaoService'
-import type { Escalacao } from '../types/escalacao'
 
 export function useHistoricoConsulta() {
-  const historico = ref<Escalacao[]>([])
+  const store = useDadosStore()
+  const { escalacoes: historico } = storeToRefs(store)
   const carregando = ref(false)
   const falhou = ref(false)
   let controller: AbortController | undefined
@@ -14,8 +15,7 @@ export function useHistoricoConsulta() {
     carregando.value = true
     falhou.value = false
     try {
-      const dados = await escalacaoService.listar(atual.signal)
-      if (!atual.signal.aborted) historico.value = dados
+      await store.carregarEscalacoes(atual.signal)
     } catch {
       if (!atual.signal.aborted) falhou.value = true
     } finally {

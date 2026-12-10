@@ -79,3 +79,11 @@ As sugestões de nomes, funções e clubes reutilizam os registros já carregado
 São opcionais: não impedem homônimos nem novos clubes ou funções. A tela de
 consultas carrega o histórico para sugerir datas existentes e preencher o
 intervalo disponível, mantendo a digitação manual inclusive em caso de falha.
+
+### Estado compartilhado
+
+O Pinia centraliza as listas de integrantes e escalações em `src/stores/dados.ts`.
+Os composables mantêm os estados de formulário, erros e carregamento locais.
+As telas continuam consultando a API ao entrar e após alterações; a API é a fonte
+oficial dos dados. A limpeza geral invalida respostas pendentes e esvazia o store.
+Não há persistência de dados no navegador.

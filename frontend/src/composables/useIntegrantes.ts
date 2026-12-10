@@ -1,10 +1,13 @@
+import { storeToRefs } from 'pinia'
+import { useDadosStore } from '../stores/dados'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { ErroApi } from '../services/api'
 import { integranteService } from '../services/integranteService'
-import type { Integrante, IntegranteRequest } from '../types/integrante'
+import type { IntegranteRequest } from '../types/integrante'
 
 export function useIntegrantes() {
-  const integrantes = ref<Integrante[]>([])
+  const store = useDadosStore()
+  const { integrantes } = storeToRefs(store)
   const carregando = ref(false)
   const salvando = ref(false)
   const erroLista = ref('')
@@ -21,8 +24,7 @@ export function useIntegrantes() {
     carregando.value = true
     erroLista.value = ''
     try {
-      const dados = await integranteService.listar(atual.signal)
-      if (!atual.signal.aborted) integrantes.value = dados
+      await store.carregarIntegrantes(atual.signal)
     } catch (erro) {
       if (!atual.signal.aborted)
         erroLista.value = erro instanceof Error ? erro.message : 'Falha ao listar integrantes.'

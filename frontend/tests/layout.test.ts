@@ -1,3 +1,4 @@
+import { createPinia } from 'pinia'
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
@@ -15,7 +16,7 @@ async function montarLayout() {
   await router.push('/integrantes')
   await router.isReady()
   return mount(AppLayout, {
-    global: { plugins: [router] },
+    global: { plugins: [router, createPinia()] },
     slots: { default: '<p>Conteúdo da tela</p>' },
   })
 }

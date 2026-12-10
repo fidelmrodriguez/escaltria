@@ -1,3 +1,4 @@
+import { createPinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import EscalacoesView from '../../src/views/EscalacoesView.vue'
@@ -14,7 +15,7 @@ beforeEach(() => {
 })
 afterEach(() => vi.restoreAllMocks())
 async function montar() {
-  const wrapper = mount(EscalacoesView)
+  const wrapper = mount(EscalacoesView, { global: { plugins: [createPinia()] } })
   await flushPromises()
   return wrapper
 }

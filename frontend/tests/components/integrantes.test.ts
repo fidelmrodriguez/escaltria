@@ -1,3 +1,4 @@
+import { createPinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import IntegrantesView from '../../src/views/IntegrantesView.vue'
@@ -11,7 +12,7 @@ beforeEach(() => {
 })
 afterEach(() => vi.restoreAllMocks())
 async function montar() {
-  const wrapper = mount(IntegrantesView)
+  const wrapper = mount(IntegrantesView, { global: { plugins: [createPinia()] } })
   await flushPromises()
   return wrapper
 }
