@@ -6,6 +6,8 @@
 
 [Acessar aplicação](https://escaltria.netlify.app/) · [Backend Java](backend/README.md) · [Frontend Vue](frontend/README.md) · [Arquitetura](docs/arquitetura.md) · [API](docs/api.md) · [Enunciado original](docs/desafio/README.md)
 
+[Roteiro de avaliação e resultados esperados](docs/avaliacao.md)
+
 ## Funcionalidades
 
 | Área | Situação |
@@ -22,9 +24,9 @@
 | --- | --- |
 | Backend | Java 21, Spring Boot 4.0.10, Maven Wrapper 3.9.9 |
 | Persistência | Spring Data JPA, Hibernate, PostgreSQL, Flyway |
-| Testes | JUnit, Mockito, MockMvc, HSQLDB em memória |
+| Testes | JUnit, Mockito, MockMvc, HSQLDB em memória, Vitest, Vue Test Utils |
 | Frontend | Vue 3, TypeScript, Vite, Vue Router |
-| Infraestrutura | Docker Compose, Netlify, API hospedada e PostgreSQL Neon |
+| Infraestrutura | Docker Compose, Netlify, Blitz.cloud e PostgreSQL Neon |
 
 ## Organização
 
@@ -33,6 +35,10 @@ escaltria/
 ├── backend/     # API, regras de negócio, migrações e testes
 ├── frontend/    # Interface web Vue
 ├── docs/        # Documentação técnica e enunciado original
+├── scripts/     # Validação automatizada do ambiente
+├── .github/     # Workflows de CI e publicação
+├── compose.yaml
+├── netlify.toml
 └── README.md
 ```
 
@@ -70,4 +76,4 @@ Para executar a interface de cadastro de integrantes, escalações e consultas, 
 
 Consulte o [índice de documentação](docs/README.md) para conhecer as decisões de negócio, persistência e contratos HTTP. Os sete métodos obrigatórios preservam as assinaturas propostas e processam os dados em Java, sem agregações SQL.
 
-O backend foi validado com 142 testes após a reorganização. O frontend foi validado com 50 testes, lint, formatação e build. A conexão com PostgreSQL real e a migração V1 foram validadas; cadastros e consultas foram exercitados manualmente pela interface. O backend está publicado no [Blitz](https://escaltria.fidelmrodriguez.prod.page/api/v1/integrantes), com dados preservados no Neon e respostas HTTP verificadas. O [frontend está publicado no Netlify](https://escaltria.netlify.app/). O acesso anônimo, os cadastros e a consulta por data foram exercitados na demonstração publicada. A [integração contínua](docs/ci.md) está configurada; os três jobs foram aprovados na execução do commit `1ddac10`. Os workflows separados mantêm as mesmas verificações. Consulte os guias de [backend](docs/deploy-backend.md) e [frontend](docs/deploy-frontend.md).
+O backend foi validado com 142 testes após a reorganização. O frontend foi validado com 50 testes, lint, formatação e build. A conexão com PostgreSQL real e a migração V1 foram validadas; cadastros e consultas foram exercitados manualmente pela interface. O backend está publicado no [Blitz](https://escaltria.fidelmrodriguez.prod.page/api/v1/integrantes), com dados preservados no Neon e respostas HTTP verificadas. O [frontend está publicado no Netlify](https://escaltria.netlify.app/). O acesso anônimo, os cadastros e a consulta por data foram exercitados na demonstração publicada. A [integração contínua](docs/ci.md) está configurada; os três jobs foram aprovados na execução do commit `1ddac10`. Os três workflows independentes também foram aprovados no commit `8bcecb3`. Consulte os guias de [backend](docs/deploy-backend.md) e [frontend](docs/deploy-frontend.md).
