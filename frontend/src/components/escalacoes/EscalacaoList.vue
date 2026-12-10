@@ -4,6 +4,8 @@ import { useSearch } from '../../composables/useSearch'
 import AppSearch from '../ui/AppSearch.vue'
 import AppTable from '../ui/AppTable.vue'
 import AppFeedback from '../ui/AppFeedback.vue'
+import AppDelete from '../ui/AppDelete.vue'
+const emit = defineEmits<{ excluido: [] }>()
 const props = defineProps<{ escalacoes: Escalacao[] }>()
 const { query, filtered } = useSearch(
   () => props.escalacoes,
@@ -31,7 +33,11 @@ const { query, filtered } = useSearch(
       >
     </div>
     <AppFeedback v-if="!filtered.length" kind="empty" message="Nenhuma escalação encontrada." />
-    <AppTable v-else caption="Escalações cadastradas" :columns="['Data', 'Clube', 'Integrantes']">
+    <AppTable
+      v-else
+      caption="Escalações cadastradas"
+      :columns="['Data', 'Clube', 'Integrantes', 'Ações']"
+    >
       <tr v-for="time in filtered" :key="time.id">
         <td class="date-cell">{{ time.data.split('-').reverse().join('/') }}</td>
         <td>
@@ -44,6 +50,21 @@ const { query, filtered } = useSearch(
               {{ i.nome }} — {{ i.funcao }} (#{{ i.id }})
             </li>
           </ul>
+        </td>
+        <td>
+          <AppDelete
+            :label="`Excluir escalação ${time.clube} de ${time.data}`"
+            :caminho="`/times/${time.id}`"
+            aviso="Excluir esta escalação definitivamente?"
+            @excluido="emit('excluido')"
+          />
+          <AppDelete
+            :label="`Excluir clube ${time.clube}`"
+            :caminho="`/clubes?nome=${encodeURIComponent(time.clube)}`"
+            :aviso="`Excluir todas as escalações do clube ${time.clube}? Os integrantes serão preservados.`"
+            texto="Clube"
+            @excluido="emit('excluido')"
+          />
         </td>
       </tr>
     </AppTable>

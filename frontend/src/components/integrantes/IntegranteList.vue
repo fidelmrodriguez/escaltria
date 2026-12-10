@@ -5,6 +5,8 @@ import AppSearch from '../ui/AppSearch.vue'
 import AppTable from '../ui/AppTable.vue'
 import AppFeedback from '../ui/AppFeedback.vue'
 import AppAvatar from '../ui/AppAvatar.vue'
+import AppDelete from '../ui/AppDelete.vue'
+const emit = defineEmits<{ excluido: [] }>()
 const props = defineProps<{ integrantes: Integrante[] }>()
 const { query, filtered } = useSearch(
   () => props.integrantes,
@@ -31,7 +33,7 @@ const { query, filtered } = useSearch(
       message="Nenhum integrante encontrado."
       detail="Experimente outro termo de busca."
     />
-    <AppTable v-else caption="Integrantes cadastrados" :columns="['ID', 'Nome', 'Função']">
+    <AppTable v-else caption="Integrantes cadastrados" :columns="['ID', 'Nome', 'Função', 'Ações']">
       <tr v-for="integrante in filtered" :key="integrante.id">
         <td class="muted">#{{ integrante.id }}</td>
         <td>
@@ -41,6 +43,14 @@ const { query, filtered } = useSearch(
         </td>
         <td>
           <span class="tag">{{ integrante.funcao }}</span>
+        </td>
+        <td>
+          <AppDelete
+            :label="`Excluir ${integrante.nome} (#${integrante.id})`"
+            :caminho="`/integrantes/${integrante.id}`"
+            aviso="Excluir este integrante? Integrantes vinculados a escalações não podem ser excluídos."
+            @excluido="emit('excluido')"
+          />
         </td>
       </tr>
     </AppTable>

@@ -69,7 +69,7 @@ const {
             >Tentar novamente</AppButton
           ></AppFeedback
         >
-        <EscalacaoList v-else :escalacoes="escalacoes" />
+        <EscalacaoList v-else :escalacoes="escalacoes" @excluido="carregar" />
       </AppPanel>
     </div>
   </section>

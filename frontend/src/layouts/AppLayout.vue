@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import AppIcon from '../components/ui/AppIcon.vue'
 import AppNavigation from '../components/common/AppNavigation.vue'
+import AppDelete from '../components/ui/AppDelete.vue'
+import { ref } from 'vue'
+const versao = ref(0)
 </script>
 
 <template>
@@ -13,6 +16,13 @@ import AppNavigation from '../components/common/AppNavigation.vue'
       </div>
       <span class="nav-caption">ESPAÇO DE TRABALHO</span>
       <AppNavigation />
+      <AppDelete
+        label="Limpar tudo"
+        caminho="/dados"
+        aviso="Apagar TODOS os integrantes e escalações do banco compartilhado? Esta ação é irreversível."
+        texto="Limpar tudo"
+        @excluido="versao++"
+      />
       <div class="sidebar-note">
         <strong>Planeje. Escale. Analise.</strong
         ><small>Do cadastro ao histórico, em um só lugar.</small>
@@ -24,7 +34,9 @@ import AppNavigation from '../components/common/AppNavigation.vue'
         ><span class="environment"><i /> Escaltria</span>
       </header>
       <main id="conteudo" class="content" tabindex="-1">
-        <slot />
+        <div :key="versao">
+          <slot />
+        </div>
       </main>
       <footer class="footer">Escaltria · Gestão de escalações</footer>
     </div>

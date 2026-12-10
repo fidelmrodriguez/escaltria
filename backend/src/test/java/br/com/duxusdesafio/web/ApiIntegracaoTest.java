@@ -118,4 +118,31 @@ class ApiIntegracaoTest {
         mvc.perform(get(BASE + "consultas/integrantes-do-time-mais-recorrente"))
                 .andExpect(status().isOk()).andExpect(content().json("[]"));
     }
+    @Test void exclusoesPreservamIntegridade() throws Exception {
+        long ana = integrante("Ana", "Ataque");
+        long bia = integrante("Bia", "Defesa");
+        time("Azul", "2026-03-01", ana);
+        time("Azul", "2026-03-08", ana);
+        time("Verde", "2026-03-15", ana);
+        mvc.perform(delete(BASE + "integrantes/" + ana)).andExpect(status().isConflict());
+        mvc.perform(delete(BASE + "integrantes/" + bia)).andExpect(status().isNoContent());
+        mvc.perform(delete(BASE + "clubes").param("nome", "Azul")).andExpect(status().isNoContent());
+        mvc.perform(get(BASE + "times")).andExpect(jsonPath("$.length()").value(1));
+        long id = jdbc.queryForObject("SELECT id FROM time_escalado", Long.class);
+        mvc.perform(delete(BASE + "times/" + id)).andExpect(status().isNoContent());
+        mvc.perform(delete(BASE + "times/" + id)).andExpect(status().isNotFound());
+        mvc.perform(delete(BASE + "integrantes/" + ana)).andExpect(status().isNoContent());
+    }
+
+    @Test void limpezaGeralPreservaEstrutura() throws Exception {
+        long ana = integrante("Ana", "Ataque");
+        time("Azul", "2026-03-01", ana);
+        mvc.perform(delete(BASE + "dados")).andExpect(status().isNoContent());
+        for (String tabela : java.util.List.of("composicao_time", "time_escalado", "integrante")) {
+            assertEquals(0L, jdbc.queryForObject("SELECT COUNT(*) FROM " + tabela, Long.class).longValue());
+        }
+        mvc.perform(delete(BASE + "dados")).andExpect(status().isNoContent());
+        long novo = integrante("Novo", "Defesa");
+        time("Verde", "2026-03-01", novo);
+    }
 }

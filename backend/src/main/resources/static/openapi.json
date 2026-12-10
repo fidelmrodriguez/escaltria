@@ -20,6 +20,9 @@
     },
     {
       "name": "Consultas"
+    },
+    {
+      "name": "Gestão de dados"
     }
   ],
   "paths": {
@@ -141,6 +144,33 @@
             "$ref": "#/components/responses/NaoEncontrado"
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "Integrantes"
+        ],
+        "operationId": "excluirIntegrante",
+        "summary": "Excluir integrante",
+        "description": "Integrantes vinculados a escalações não podem ser excluídos.",
+        "responses": {
+          "204": {
+            "description": "Exclusão concluída."
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          },
+          "404": {
+            "$ref": "#/components/responses/NaoEncontrado"
+          },
+          "409": {
+            "description": "Integrante vinculado a escalações."
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ]
       }
     },
     "/api/v1/times": {
@@ -291,6 +321,30 @@
             "$ref": "#/components/responses/NaoEncontrado"
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "Times"
+        ],
+        "operationId": "excluirTime",
+        "summary": "Excluir escalação",
+        "description": "Exclui também os vínculos da composição, preservando integrantes.",
+        "responses": {
+          "204": {
+            "description": "Exclusão concluída."
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          },
+          "404": {
+            "$ref": "#/components/responses/NaoEncontrado"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ]
       }
     },
     "/api/v1/consultas/time-da-data": {
@@ -566,6 +620,52 @@
           },
           "400": {
             "$ref": "#/components/responses/ParametroInvalido"
+          }
+        }
+      }
+    },
+    "/api/v1/clubes": {
+      "delete": {
+        "tags": [
+          "Gestão de dados"
+        ],
+        "operationId": "excluirClube",
+        "summary": "Excluir escalações do clube",
+        "description": "Exclui todas as escalações do clube informado, preservando integrantes.",
+        "responses": {
+          "204": {
+            "description": "Exclusão concluída."
+          },
+          "400": {
+            "$ref": "#/components/responses/ParametroInvalido"
+          },
+          "404": {
+            "$ref": "#/components/responses/NaoEncontrado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "nome",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/dados": {
+      "delete": {
+        "tags": [
+          "Gestão de dados"
+        ],
+        "operationId": "limparDados",
+        "summary": "Limpar todos os registros",
+        "description": "Exclusão irreversível dos registros, preservando tabelas e migrations.",
+        "responses": {
+          "204": {
+            "description": "Exclusão concluída."
           }
         }
       }

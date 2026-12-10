@@ -70,7 +70,7 @@ class ApiDocumentacaoTest {
                         .forEach(caminho -> mapeamento.getMethodsCondition().getMethods()
                                 .forEach(metodo -> reais.add(metodo.name() + " " + caminho))));
 
-        assertEquals(13, documentados.size());
+        assertEquals(17, documentados.size());
         assertEquals(reais, documentados);
     }
 

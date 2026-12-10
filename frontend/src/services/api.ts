@@ -32,6 +32,7 @@ export async function requisitar<T>(caminho: string, opcoes: RequestInit = {}): 
         : {}
     throw new ErroApi(resposta.status, problema)
   }
+  if (resposta.status === 204) return undefined as T
   try {
     return (await resposta.json()) as T
   } catch (erro) {

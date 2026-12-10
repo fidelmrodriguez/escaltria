@@ -158,3 +158,12 @@ Alterações de formatos e respostas também devem atualizar o contrato e os
 testes correspondentes; a comparação de rotas não valida todo o schema.
 
 Execução isolada no Windows (dentro de `backend/`): `.\mvnw.cmd -Dtest=ApiDocumentacaoTest test`.
+
+## Exclusão de registros
+
+- `DELETE /api/v1/integrantes/{id}`: exclui integrante sem vínculos; retorna 409 se vinculado.
+- `DELETE /api/v1/times/{id}`: exclui escalação e sua composição.
+- `DELETE /api/v1/clubes?nome=...`: exclui as escalações do clube informado, preservando integrantes.
+- `DELETE /api/v1/dados`: limpa os registros das três tabelas em uma transação, preservando o esquema.
+
+Sucesso: HTTP 204. Registro inexistente: HTTP 404 nas exclusões individuais. A demonstração pública compartilha dados entre visitantes; as ações exigem confirmação na interface, mas não constituem controle de acesso.

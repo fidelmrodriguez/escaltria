@@ -1,6 +1,16 @@
 <script setup lang="ts">
 defineProps<{
-  name: 'users' | 'calendar' | 'chart' | 'plus' | 'refresh' | 'search' | 'check' | 'alert' | 'brand'
+  name:
+    | 'users'
+    | 'calendar'
+    | 'chart'
+    | 'plus'
+    | 'refresh'
+    | 'search'
+    | 'check'
+    | 'alert'
+    | 'brand'
+    | 'trash'
 }>()
 </script>
 <template>
@@ -37,6 +47,7 @@ defineProps<{
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v6m0 4h.01" />
     </template>
+    <path v-else-if="name === 'trash'" d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
     <path v-else d="M4 18V6h16v12H4Zm4-8h8m-8 4h8m-4-4v8" />
   </svg>
 </template>

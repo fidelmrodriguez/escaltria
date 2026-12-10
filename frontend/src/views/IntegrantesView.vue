@@ -52,7 +52,7 @@ const {
             >Tentar novamente</AppButton
           ></AppFeedback
         >
-        <IntegranteList v-else :integrantes="integrantes" />
+        <IntegranteList v-else :integrantes="integrantes" @excluido="carregar" />
       </AppPanel>
     </div>
   </section>

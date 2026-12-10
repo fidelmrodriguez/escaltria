@@ -798,3 +798,26 @@ button:disabled {
   background: white;
   color: inherit;
 }
+
+.delete-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #b91c1c;
+  cursor: pointer;
+}
+.delete-action:hover {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.sidebar .delete-action {
+  color: #fca5a5;
+}
+.delete-error {
+  display: block;
+  color: #b91c1c;
+}
