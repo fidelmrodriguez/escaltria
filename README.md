@@ -22,7 +22,7 @@
 | Persistência | Spring Data JPA, Hibernate, PostgreSQL, Flyway |
 | Testes | JUnit, Mockito, MockMvc, HSQLDB em memória |
 | Frontend | Vue 3, TypeScript, Vite, Vue Router |
-| Infraestrutura (planejada) | Docker Compose, Netlify, API hospedada e PostgreSQL Neon |
+| Infraestrutura | Docker Compose, Netlify, API hospedada e PostgreSQL Neon |
 
 ## Organização
 
@@ -33,6 +33,17 @@ escaltria/
 ├── docs/        # Documentação técnica e enunciado original
 └── README.md
 ```
+
+## Execução local com Docker
+
+Com Docker Desktop iniciado e Compose v2 disponível, execute na raiz:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build -d
+```
+
+Acesse http://localhost:5173 para a interface e http://localhost:8080/api-docs/index.html para o Swagger. Aguarde a inicialização da API e das migrações. Consulte `docker compose logs -f backend` em caso de dúvida. `docker compose down` encerra os serviços preservando o volume do banco; `docker compose down -v` apaga os dados locais. Não reutilize as credenciais de exemplo em produção.
 
 ## Desenvolvimento local
 
@@ -53,4 +64,4 @@ Para executar a interface de cadastro de integrantes, escalações e consultas, 
 
 Consulte o [índice de documentação](docs/README.md) para conhecer as decisões de negócio, persistência e contratos HTTP. Os sete métodos obrigatórios preservam as assinaturas propostas e processam os dados em Java, sem agregações SQL.
 
-O backend foi validado com 142 testes após a reorganização. O frontend foi validado com 50 testes antes da configuração final de lint e formatação. A validação com PostgreSQL real, a infraestrutura, a CI e a publicação ainda serão concluídas. Não há URL pública de demonstração nesta etapa.
+O backend foi validado com 142 testes após a reorganização. O frontend foi validado com 50 testes, lint, formatação e build. A validação com PostgreSQL real, a validação do Compose, a CI e a publicação ainda serão concluídas. Não há URL pública de demonstração nesta etapa.

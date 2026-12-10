@@ -42,7 +42,7 @@ Os serviços tipados cobrem as 13 operações do contrato REST. As requisições
 
 ## Segurança das dependências
 
-Auditoria de 09/12/2026, após atualização de Vue, Vite, Vitest, Vue TSC e Vue Test Utils: `npm audit --omit=dev` reportou zero vulnerabilidades; `npm audit` reportou quatro moderadas na cadeia de desenvolvimento de Vue Test Utils (js-beautify, editorconfig, glob e minimatch), sem altas ou críticas. Não foram aplicadas substituições transitivas forçadas. Reavaliar com `npm audit` antes da entrega; o resultado depende da base de avisos vigente.
+Auditoria de 09/12/2026, após atualização de Vue, Vite, Vitest, Vue TSC e Vue Test Utils: `npm audit --omit=dev` reportou zero vulnerabilidades; `npm audit` reportou quatro moderadas na cadeia de desenvolvimento de Vue Test Utils (js-beautify, editorconfig, glob e minimatch), sem altas ou críticas. Não foram aplicadas substituições transitivas forçadas. Após a configuração de lint, a auditoria reportou dez moderadas exclusivamente na cadeia de desenvolvimento, incluindo typescript-eslint, e aviso de descontinuação do ESLint 9.39.1. A auditoria de produção continuou zerada. Reavaliar com `npm audit` antes da entrega; o resultado depende da base de avisos vigente.
 
 ## Integrantes
 
@@ -55,3 +55,7 @@ A montagem permite selecionar integrantes existentes por ID, sem limite fixo de 
 ## Consultas
 
 A tela oferece as sete operações REST, com data obrigatória para time da data e limites opcionais inclusivos nas demais. O composable cancela consultas obsoletas e distingue ausência de resultado de falhas HTTP. Os cálculos permanecem no backend. Os testes simulam os serviços; a integração real será validada na etapa de infraestrutura.
+
+## Docker
+
+O Dockerfile gera o bundle com Node 22 e o serve com Nginx. O proxy `/api/` encaminha para o serviço backend do Compose antes do fallback da SPA. Consulte as instruções na raiz.
