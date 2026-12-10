@@ -28,7 +28,12 @@ const {
       <AppPanel title="Novo integrante">
         <AppFeedback v-if="erroCadastro" kind="error" :message="erroCadastro" />
         <AppFeedback v-if="sucesso" kind="success" :message="sucesso" />
-        <IntegranteForm :salvando="salvando" :campos="campos" :cadastrar="cadastrar" />
+        <IntegranteForm
+          :integrantes="integrantes"
+          :salvando="salvando"
+          :campos="campos"
+          :cadastrar="cadastrar"
+        />
       </AppPanel>
       <AppPanel title="Integrantes cadastrados" :aria-busy="carregando"
         ><template #actions

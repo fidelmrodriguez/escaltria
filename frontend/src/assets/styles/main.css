@@ -768,3 +768,33 @@ button:disabled {
     transition: none !important;
   }
 }
+
+.suggestion-note,
+.date-suggestions {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.suggestion-note {
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent);
+  background: #edf6f3;
+}
+.date-suggestions {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: #f3f7fa;
+  border-radius: 10px;
+}
+.date-suggestions label {
+  font-weight: 600;
+}
+.date-suggestions select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #b8c7d2;
+  border-radius: 9px;
+  background: white;
+  color: inherit;
+}

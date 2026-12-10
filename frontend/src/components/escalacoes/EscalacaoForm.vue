@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSuggestions from '../ui/AppSuggestions.vue'
 import AppFeedback from '../ui/AppFeedback.vue'
 import AppButton from '../ui/AppButton.vue'
 import AppField from '../ui/AppField.vue'
@@ -10,6 +11,7 @@ import { computed, ref } from 'vue'
 import type { Integrante } from '../../types/integrante'
 import type { EscalacaoRequest } from '../../types/escalacao'
 const props = defineProps<{
+  clubes?: string[]
   integrantes: Integrante[]
   salvando: boolean
   indisponivel: boolean
@@ -62,9 +64,11 @@ async function enviar() {
           v-model="clube"
           required
           maxlength="120"
+          list="clubes-existentes"
           :aria-invalid="invalid"
           :aria-describedby="describedBy"
         />
+        <AppSuggestions id="clubes-existentes" :options="clubes ?? []" />
       </AppField>
       <AppField id="esc-data" label="Data" :error="campos.data" v-slot="{ describedBy, invalid }"
         ><input

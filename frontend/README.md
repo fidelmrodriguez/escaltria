@@ -68,3 +68,8 @@ campos, mensagens de estado, busca, avatares e tabelas. Props tipadas, slots,
 O composable `useSearch` filtra somente os registros já carregados, sem
 alterar os dados nem gerar requisições adicionais. As análises continuam
 sendo realizadas no backend; as barras de contagem são apenas representação visual.
+
+As sugestões de nomes, funções e clubes reutilizam os registros já carregados.
+São opcionais: não impedem homônimos nem novos clubes ou funções. A tela de
+consultas carrega o histórico para sugerir datas existentes e preencher o
+intervalo disponível, mantendo a digitação manual inclusive em caso de falha.

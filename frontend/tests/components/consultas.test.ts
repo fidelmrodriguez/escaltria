@@ -1,8 +1,10 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import ConsultasView from '../../src/views/ConsultasView.vue'
 import { consultaService } from '../../src/services/consultaService'
+import { escalacaoService } from '../../src/services/escalacaoService'
 import { ErroApi } from '../../src/services/api'
+beforeEach(() => vi.spyOn(escalacaoService, 'listar').mockResolvedValue([]))
 afterEach(() => vi.restoreAllMocks())
 const ana = { id: 1, nome: 'Ana', funcao: 'Ataque' }
 async function executar(operacao: string, data = '2026-03-01') {

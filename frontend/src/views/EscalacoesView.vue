@@ -45,6 +45,7 @@ const {
         <AppFeedback v-if="sucesso" kind="success" :message="sucesso" />
         <EscalacaoForm
           :integrantes="integrantes"
+          :clubes="escalacoes.map((time) => time.clube)"
           :salvando="salvando"
           :indisponivel="carregandoIntegrantes || !!erroIntegrantes"
           :campos="campos"
