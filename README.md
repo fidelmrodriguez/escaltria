@@ -1,8 +1,10 @@
 # Escaltria
 
+[![CI Escaltria](https://img.shields.io/github/actions/workflow/status/fidelmrodriguez/escaltria/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20Escaltria)](https://github.com/fidelmrodriguez/escaltria/actions/workflows/ci.yml)
+
 **Escaltria** é uma aplicação de gestão de escalações de times esportivos e de eSports, desenvolvida como solução para um desafio técnico de Analista Desenvolvedor. Permite cadastrar integrantes, montar times e analisar o histórico de escalações.
 
-[Backend Java](backend/README.md) · [Frontend Vue](frontend/README.md) · [Arquitetura](docs/arquitetura.md) · [API](docs/api.md) · [Enunciado original](docs/desafio/README.md)
+[Acessar aplicação](https://escaltria.netlify.app/) · [Backend Java](backend/README.md) · [Frontend Vue](frontend/README.md) · [Arquitetura](docs/arquitetura.md) · [API](docs/api.md) · [Enunciado original](docs/desafio/README.md)
 
 ## Funcionalidades
 
@@ -68,4 +70,4 @@ Para executar a interface de cadastro de integrantes, escalações e consultas, 
 
 Consulte o [índice de documentação](docs/README.md) para conhecer as decisões de negócio, persistência e contratos HTTP. Os sete métodos obrigatórios preservam as assinaturas propostas e processam os dados em Java, sem agregações SQL.
 
-O backend foi validado com 142 testes após a reorganização. O frontend foi validado com 50 testes, lint, formatação e build. A conexão com PostgreSQL real e a migração V1 foram validadas; cadastros e consultas foram exercitados manualmente pela interface. O backend está publicado no [Blitz](https://escaltria.fidelmrodriguez.prod.page/api/v1/integrantes), com dados preservados no Neon e respostas HTTP verificadas. O [frontend está publicado no Netlify](https://escaltria.netlify.app/). O acesso anônimo, os cadastros e a consulta por data foram exercitados na demonstração publicada. A [integração contínua](docs/ci.md) está configurada; a primeira execução e a validação do Compose ainda precisam ser confirmadas. Consulte os guias de [backend](docs/deploy-backend.md) e [frontend](docs/deploy-frontend.md).
+O backend foi validado com 142 testes após a reorganização. O frontend foi validado com 50 testes, lint, formatação e build. A conexão com PostgreSQL real e a migração V1 foram validadas; cadastros e consultas foram exercitados manualmente pela interface. O backend está publicado no [Blitz](https://escaltria.fidelmrodriguez.prod.page/api/v1/integrantes), com dados preservados no Neon e respostas HTTP verificadas. O [frontend está publicado no Netlify](https://escaltria.netlify.app/). O acesso anônimo, os cadastros e a consulta por data foram exercitados na demonstração publicada. A [integração contínua](docs/ci.md) está configurada; os jobs de backend e frontend passaram na primeira execução; a validação do Compose está em revisão. Consulte os guias de [backend](docs/deploy-backend.md) e [frontend](docs/deploy-frontend.md).

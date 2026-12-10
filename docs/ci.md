@@ -8,4 +8,4 @@ O workflow `.github/workflows/ci.yml` executa em pushes para main, pull requests
 
 Nenhuma credencial do Neon é necessária. O ambiente descartável do runner é removido ao final, inclusive em caso de falha. O script `scripts/validar-compose.sh` pressupõe um banco vazio e não deve ser executado sobre dados reais.
 
-A primeira execução deve ser acompanhada na aba Actions do GitHub. A configuração não equivale a uma execução aprovada; o resultado será confirmado após o push.
+A primeira execução aprovou backend e frontend, mas falhou na integração Compose. O cenário usa duas composições distintas do mesmo clube, com empate de frequência: a lista de IDs mais curta vence quando é prefixo da outra, portanto o resultado esperado é Ana CI. O script informa a operação e a linha de falha para facilitar o diagnóstico. A aprovação completa depende de nova execução na aba Actions.
