@@ -30,7 +30,7 @@ describe('Tela de integrantes', () => {
   it('lista integrantes com identidade distinta mesmo com nomes iguais', async () => {
     vi.mocked(integranteService.listar).mockResolvedValue([ana, { ...ana, id: 2 }])
     const wrapper = await montar()
-    expect(wrapper.findAll('tbody tr')).toHaveLength(2)
+    expect(wrapper.findAll('.record-grid > .record-card')).toHaveLength(2)
     wrapper.unmount()
   })
   it('cadastra dados normalizados, atualiza a lista e limpa o formulário', async () => {
@@ -39,7 +39,7 @@ describe('Tela de integrantes', () => {
     await preencher(wrapper)
     expect(integranteService.cadastrar).toHaveBeenCalledWith({ nome: 'Ana', funcao: 'Ataque' })
     expect(wrapper.text()).toContain('Integrante cadastrado com sucesso')
-    expect(wrapper.get('tbody').text()).toContain('Ana')
+    expect(wrapper.get('.record-grid').text()).toContain('Ana')
     expect((wrapper.get('#integrante-nome').element as HTMLInputElement).value).toBe('')
     wrapper.unmount()
   })
@@ -70,7 +70,7 @@ describe('Tela de integrantes', () => {
     expect(wrapper.text()).toContain('API indisponível')
     await wrapper.get('.feedback-error button').trigger('click')
     await flushPromises()
-    expect(wrapper.get('tbody').text()).toContain('Ana')
+    expect(wrapper.get('.record-grid').text()).toContain('Ana')
     wrapper.unmount()
   })
   it('mantém sucesso do cadastro mesmo quando a atualização da lista falha', async () => {

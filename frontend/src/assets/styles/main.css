@@ -949,3 +949,60 @@ body,
     padding: 8px 12px;
   }
 }
+
+/* Cards de registros: sem largura mínima de tabela ou rolagem horizontal. */
+.record-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  min-width: 0;
+}
+.record-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border, #dce5e8);
+  border-radius: 12px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.record-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.record-identity {
+  display: flex;
+  flex: 1 1 80px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.record-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 100%;
+}
+.record-actions .delete-error {
+  max-width: 160px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.record-composition {
+  border-top: 1px solid var(--border, #dce5e8);
+  padding: 12px 0 0 18px;
+  margin: 12px 0 0;
+}
+.record-composition li + li {
+  margin-top: 6px;
+}
+@media (max-width: 600px) {
+  .record-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -13,7 +13,7 @@ describe('Exclusão de registros', () => {
         escalacoes: [{ id: 1, clube: 'Azul', data: '2026-03-01', integrantes: [] }],
       },
     })
-    const actions = wrapper.findAll('tbody button')
+    const actions = wrapper.findAll('.record-card button')
     expect(actions).toHaveLength(1)
     expect(actions[0].attributes('aria-label')).toContain('Excluir escalação')
     wrapper.unmount()

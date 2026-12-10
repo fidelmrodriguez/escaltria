@@ -42,7 +42,7 @@ describe('Tela de escalações', () => {
       data: '2026-03-01',
       idsIntegrantes: [1, 2],
     })
-    expect(w.get('tbody').text()).toContain('01/03/2026')
+    expect(w.get('.record-grid').text()).toContain('01/03/2026')
     expect(w.text()).toContain('Escalação cadastrada com sucesso')
     expect((w.get('#esc-clube').element as HTMLInputElement).value).toBe('')
     w.unmount()
