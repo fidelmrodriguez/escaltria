@@ -12,7 +12,7 @@
 | Escalações | Cadastro transacional com quantidade variável de integrantes, listagem e consulta individual |
 | Análises | Sete consultas em Java, com filtros de data e período conforme a operação |
 | Documentação HTTP | OpenAPI 3.0.3 e Swagger UI |
-| Interface web | Cadastro e listagem de integrantes; demais telas em desenvolvimento |
+| Interface web | Cadastro e listagem de integrantes, montagem de escalações e sete consultas |
 
 ## Tecnologias
 
@@ -53,4 +53,4 @@ Para executar a interface de cadastro de integrantes, escalações e consultas, 
 
 Consulte o [índice de documentação](docs/README.md) para conhecer as decisões de negócio, persistência e contratos HTTP. Os sete métodos obrigatórios preservam as assinaturas propostas e processam os dados em Java, sem agregações SQL.
 
-O backend foi validado com 142 testes após a reorganização. A revisão final do frontend, a validação com PostgreSQL real, a infraestrutura, a CI e a publicação ainda serão concluídas. Não há URL pública de demonstração nesta etapa.
+O backend foi validado com 142 testes após a reorganização. O frontend foi validado com 50 testes antes da configuração final de lint e formatação. A validação com PostgreSQL real, a infraestrutura, a CI e a publicação ainda serão concluídas. Não há URL pública de demonstração nesta etapa.

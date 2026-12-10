@@ -7,8 +7,9 @@ import PageHeader from '../src/components/common/PageHeader.vue'
 async function montarLayout() {
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: ['/integrantes', '/escalacoes', '/consultas'].map(path => ({
-      path, component: { template: '<div />' },
+    routes: ['/integrantes', '/escalacoes', '/consultas'].map((path) => ({
+      path,
+      component: { template: '<div />' },
     })),
   })
   await router.push('/integrantes')
@@ -22,8 +23,11 @@ async function montarLayout() {
 describe('Layout principal', () => {
   it('apresenta os três destinos de navegação', async () => {
     const wrapper = await montarLayout()
-    expect(wrapper.findAll('nav a').map(link => link.attributes('href')))
-      .toEqual(['/integrantes', '/escalacoes', '/consultas'])
+    expect(wrapper.findAll('nav a').map((link) => link.attributes('href'))).toEqual([
+      '/integrantes',
+      '/escalacoes',
+      '/consultas',
+    ])
     wrapper.unmount()
   })
 

@@ -10,7 +10,12 @@ const { resultado, erro, vazio, carregando, consultar, limpar } = useConsultas()
     <PageHeader title="Consultas" description="Análises do histórico de escalações." />
     <div class="feature-grid">
       <ConsultaForm :carregando="carregando" @consultar="consultar" @limpar="limpar" />
-      <ConsultaResultado :resultado="resultado" :erro="erro" :vazio="vazio" :carregando="carregando" />
+      <ConsultaResultado
+        :resultado="resultado"
+        :erro="erro"
+        :vazio="vazio"
+        :carregando="carregando"
+      />
     </div>
   </section>
 </template>

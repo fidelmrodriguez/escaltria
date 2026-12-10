@@ -24,7 +24,8 @@ export function useIntegrantes() {
       const dados = await integranteService.listar(atual.signal)
       if (!atual.signal.aborted) integrantes.value = dados
     } catch (erro) {
-      if (!atual.signal.aborted) erroLista.value = erro instanceof Error ? erro.message : 'Falha ao listar integrantes.'
+      if (!atual.signal.aborted)
+        erroLista.value = erro instanceof Error ? erro.message : 'Falha ao listar integrantes.'
     } finally {
       if (!atual.signal.aborted) carregando.value = false
     }
@@ -53,6 +54,19 @@ export function useIntegrantes() {
   }
 
   onMounted(carregar)
-  onUnmounted(() => { ativo = false; consulta?.abort() })
-  return { integrantes, carregando, salvando, erroLista, erroCadastro, campos, sucesso, carregar, cadastrar }
+  onUnmounted(() => {
+    ativo = false
+    consulta?.abort()
+  })
+  return {
+    integrantes,
+    carregando,
+    salvando,
+    erroLista,
+    erroCadastro,
+    campos,
+    sucesso,
+    carregar,
+    cadastrar,
+  }
 }

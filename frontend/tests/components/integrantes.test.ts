@@ -44,7 +44,9 @@ describe('Tela de integrantes', () => {
     wrapper.unmount()
   })
   it('preserva os dados e mostra erros de campo quando o cadastro falha', async () => {
-    vi.mocked(integranteService.cadastrar).mockRejectedValue(new ErroApi(400, { detail: 'Revise os campos', campos: { nome: 'Nome inválido' } }))
+    vi.mocked(integranteService.cadastrar).mockRejectedValue(
+      new ErroApi(400, { detail: 'Revise os campos', campos: { nome: 'Nome inválido' } }),
+    )
     const wrapper = await montar()
     await preencher(wrapper)
     expect(wrapper.text()).toContain('Nome inválido')
@@ -61,7 +63,9 @@ describe('Tela de integrantes', () => {
     wrapper.unmount()
   })
   it('permite repetir uma listagem que falhou', async () => {
-    vi.mocked(integranteService.listar).mockRejectedValueOnce(new Error('API indisponível')).mockResolvedValue([ana])
+    vi.mocked(integranteService.listar)
+      .mockRejectedValueOnce(new Error('API indisponível'))
+      .mockResolvedValue([ana])
     const wrapper = await montar()
     expect(wrapper.text()).toContain('API indisponível')
     await wrapper.get('.feedback-error button').trigger('click')

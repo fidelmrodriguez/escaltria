@@ -2,7 +2,11 @@
 import { reactive, ref } from 'vue'
 import type { IntegranteRequest } from '../../types/integrante'
 
-const props = defineProps<{ salvando: boolean; campos: Record<string, string>; cadastrar: (dados: IntegranteRequest) => Promise<boolean> }>()
+const props = defineProps<{
+  salvando: boolean
+  campos: Record<string, string>
+  cadastrar: (dados: IntegranteRequest) => Promise<boolean>
+}>()
 const dados = reactive({ nome: '', funcao: '' })
 const erroLocal = ref('')
 async function enviar() {
@@ -27,15 +31,33 @@ async function enviar() {
     <fieldset :disabled="salvando" class="form-fields">
       <div class="field">
         <label for="integrante-nome">Nome</label>
-        <input id="integrante-nome" v-model="dados.nome" required maxlength="120" autocomplete="off" :aria-invalid="!!campos.nome" :aria-describedby="campos.nome ? 'nome-erro' : undefined" />
+        <input
+          id="integrante-nome"
+          v-model="dados.nome"
+          required
+          maxlength="120"
+          autocomplete="off"
+          :aria-invalid="!!campos.nome"
+          :aria-describedby="campos.nome ? 'nome-erro' : undefined"
+        />
         <small v-if="campos.nome" id="nome-erro" class="field-error">{{ campos.nome }}</small>
       </div>
       <div class="field">
         <label for="integrante-funcao">Função</label>
-        <input id="integrante-funcao" v-model="dados.funcao" required maxlength="80" placeholder="Ex.: Atacante" :aria-invalid="!!campos.funcao" :aria-describedby="campos.funcao ? 'funcao-erro' : undefined" />
+        <input
+          id="integrante-funcao"
+          v-model="dados.funcao"
+          required
+          maxlength="80"
+          placeholder="Ex.: Atacante"
+          :aria-invalid="!!campos.funcao"
+          :aria-describedby="campos.funcao ? 'funcao-erro' : undefined"
+        />
         <small v-if="campos.funcao" id="funcao-erro" class="field-error">{{ campos.funcao }}</small>
       </div>
-      <button class="button-primary" type="submit">{{ salvando ? 'Cadastrando…' : 'Cadastrar integrante' }}</button>
+      <button class="button-primary" type="submit">
+        {{ salvando ? 'Cadastrando…' : 'Cadastrar integrante' }}
+      </button>
     </fieldset>
   </form>
 </template>

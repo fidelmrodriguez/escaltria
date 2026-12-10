@@ -12,20 +12,32 @@
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm test && npm run build"
   },
   "dependencies": {
     "vue": "3.5.47",
     "vue-router": "4.5.0"
   },
   "devDependencies": {
+    "@eslint/js": "9.39.1",
     "@types/node": "22.15.3",
     "@vitejs/plugin-vue": "5.2.1",
     "@vue/test-utils": "2.4.11",
+    "eslint": "9.39.1",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-vue": "10.5.1",
+    "globals": "16.5.0",
     "jsdom": "26.1.0",
+    "prettier": "3.7.4",
     "typescript": "5.7.3",
+    "typescript-eslint": "8.48.1",
     "vite": "6.4.6",
     "vitest": "5.1.2",
+    "vue-eslint-parser": "10.2.0",
     "vue-tsc": "3.4.1"
   }
 }

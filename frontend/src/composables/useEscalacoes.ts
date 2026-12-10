@@ -30,7 +30,9 @@ export function useEscalacoes() {
       const dados = await integranteService.listar(atual.signal)
       if (!atual.signal.aborted) integrantes.value = dados
     } catch (erro) {
-      if (!atual.signal.aborted) erroIntegrantes.value = erro instanceof Error ? erro.message : 'Falha ao listar integrantes.'
+      if (!atual.signal.aborted)
+        erroIntegrantes.value =
+          erro instanceof Error ? erro.message : 'Falha ao listar integrantes.'
     } finally {
       if (!atual.signal.aborted) carregandoIntegrantes.value = false
     }
@@ -45,7 +47,8 @@ export function useEscalacoes() {
       const dados = await escalacaoService.listar(atual.signal)
       if (!atual.signal.aborted) escalacoes.value = dados
     } catch (erro) {
-      if (!atual.signal.aborted) erroLista.value = erro instanceof Error ? erro.message : 'Falha ao listar escalações.'
+      if (!atual.signal.aborted)
+        erroLista.value = erro instanceof Error ? erro.message : 'Falha ao listar escalações.'
     } finally {
       if (!atual.signal.aborted) carregando.value = false
     }
@@ -71,7 +74,28 @@ export function useEscalacoes() {
       salvando.value = false
     }
   }
-  onMounted(() => { void carregarIntegrantes(); void carregar() })
-  onUnmounted(() => { ativo = false; consultaIntegrantes?.abort(); consultaTimes?.abort() })
-  return { integrantes, escalacoes, carregandoIntegrantes, carregando, salvando, erroIntegrantes, erroLista, erroCadastro, campos, sucesso, carregarIntegrantes, carregar, cadastrar }
+  onMounted(() => {
+    void carregarIntegrantes()
+    void carregar()
+  })
+  onUnmounted(() => {
+    ativo = false
+    consultaIntegrantes?.abort()
+    consultaTimes?.abort()
+  })
+  return {
+    integrantes,
+    escalacoes,
+    carregandoIntegrantes,
+    carregando,
+    salvando,
+    erroIntegrantes,
+    erroLista,
+    erroCadastro,
+    campos,
+    sucesso,
+    carregarIntegrantes,
+    carregar,
+    cadastrar,
+  }
 }

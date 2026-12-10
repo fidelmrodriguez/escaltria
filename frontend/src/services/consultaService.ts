@@ -12,8 +12,10 @@ function consultar<T>(rota: string, periodo: Periodo, signal?: AbortSignal) {
 }
 
 export const consultaService = {
-  timeDaData: (data: string, signal?: AbortSignal) => requisitar<TimeConsulta>(
-    `/consultas/time-da-data?${new URLSearchParams({ data })}`, { signal }),
+  timeDaData: (data: string, signal?: AbortSignal) =>
+    requisitar<TimeConsulta>(`/consultas/time-da-data?${new URLSearchParams({ data })}`, {
+      signal,
+    }),
   integranteMaisUsado: (periodo: Periodo = {}, signal?: AbortSignal) =>
     consultar<Integrante>('integrante-mais-usado', periodo, signal),
   integrantesDoTimeMaisRecorrente: (periodo: Periodo = {}, signal?: AbortSignal) =>

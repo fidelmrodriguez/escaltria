@@ -34,7 +34,7 @@ A estrutura inicial e as três rotas estão implementadas. As três telas estão
 
 O layout compartilhado fica em `src/layouts/AppLayout.vue`, com navegação e cabeçalho de página em `src/components/common`. Os estilos globais e tokens visuais ficam em `src/assets/styles/main.css`. A tela de integrantes utiliza componentes reutilizáveis e o composable useIntegrantes para chamar os serviços HTTP.
 
-Execute `npm test` para os testes unitários de componentes (Vitest, Vue Test Utils e jsdom), ou `npm run test:watch` durante o desenvolvimento. Execute `npm run build` para verificar tipos e gerar o bundle. ESLint e Prettier serão configurados em incremento posterior.
+Execute `npm test` para os testes unitários de componentes (Vitest, Vue Test Utils e jsdom), ou `npm run test:watch` durante o desenvolvimento. Execute `npm run build` para verificar tipos e gerar o bundle. ESLint e Prettier padronizam a análise estática e a formatação. Execute `npm run lint`, `npm run format:check` e `npm run check` para validar o frontend. Use `npm run format` para aplicar a formatação.
 
 ## Cliente HTTP
 

@@ -17,12 +17,20 @@ function responder(dados: unknown, status = 200) {
 
 describe('Cliente HTTP', () => {
   it('preserva os detalhes de validação da API', async () => {
-    responder({ codigo: 'VALIDACAO', detail: 'Revise os campos.', campos: { nome: 'Obrigatório' } }, 400)
-    await expect(requisitar('/integrantes')).rejects.toMatchObject({ status: 400, problema: { campos: { nome: 'Obrigatório' } } })
+    responder(
+      { codigo: 'VALIDACAO', detail: 'Revise os campos.', campos: { nome: 'Obrigatório' } },
+      400,
+    )
+    await expect(requisitar('/integrantes')).rejects.toMatchObject({
+      status: 400,
+      problema: { campos: { nome: 'Obrigatório' } },
+    })
   })
   it('preserva os IDs inexistentes', async () => {
     responder({ codigo: 'INTEGRANTES_NAO_ENCONTRADOS', ids: [99] }, 422)
-    await expect(escalacaoService.cadastrar({ clube: 'Azul', data: '2026-03-01', idsIntegrantes: [99] })).rejects.toMatchObject({ status: 422, problema: { ids: [99] } })
+    await expect(
+      escalacaoService.cadastrar({ clube: 'Azul', data: '2026-03-01', idsIntegrantes: [99] }),
+    ).rejects.toMatchObject({ status: 422, problema: { ids: [99] } })
   })
   it('não oculta respostas 404', async () => {
     responder({}, 404)
@@ -30,7 +38,10 @@ describe('Cliente HTTP', () => {
   })
   it('trata falha de rede', async () => {
     fetchMock.mockRejectedValue(new TypeError('offline'))
-    await expect(requisitar('/integrantes')).rejects.toMatchObject({ status: 0, problema: { codigo: 'REDE_INDISPONIVEL' } })
+    await expect(requisitar('/integrantes')).rejects.toMatchObject({
+      status: 0,
+      problema: { codigo: 'REDE_INDISPONIVEL' },
+    })
   })
   it('trata erro HTTP sem JSON', async () => {
     fetchMock.mockResolvedValue(new Response('erro', { status: 502 }))
@@ -38,11 +49,14 @@ describe('Cliente HTTP', () => {
   })
   it('rejeita resposta de sucesso sem JSON', async () => {
     fetchMock.mockResolvedValue(new Response('<html>'))
-    await expect(requisitar('/integrantes')).rejects.toMatchObject({ problema: { codigo: 'RESPOSTA_INVALIDA' } })
+    await expect(requisitar('/integrantes')).rejects.toMatchObject({
+      problema: { codigo: 'RESPOSTA_INVALIDA' },
+    })
   })
   it('preserva cancelamento da requisição', async () => {
     const controller = new AbortController()
-    const erro = new Error('cancelado'); erro.name = 'AbortError'
+    const erro = new Error('cancelado')
+    erro.name = 'AbortError'
     fetchMock.mockRejectedValue(erro)
     await expect(integranteService.listar(controller.signal)).rejects.toBe(erro)
     expect(fetchMock.mock.calls[0][1]?.signal).toBe(controller.signal)
@@ -90,12 +104,16 @@ describe('Serviço de consultas', () => {
   ] as const)('encaminha os limites para %s', async (executar, rota) => {
     responder({})
     await executar({ dataInicial: '2026-03-01', dataFinal: '2026-03-31' })
-    expect(fetchMock.mock.calls[0][0]).toBe(`/api/v1/consultas/${rota}?dataInicial=2026-03-01&dataFinal=2026-03-31`)
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      `/api/v1/consultas/${rota}?dataInicial=2026-03-01&dataFinal=2026-03-31`,
+    )
   })
   it('omite limites vazios e aceita apenas data final', async () => {
     responder({})
     await consultaService.contagemPorFuncao({ dataInicial: '', dataFinal: '2026-03-31' })
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/consultas/contagem-por-funcao?dataFinal=2026-03-31')
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      '/api/v1/consultas/contagem-por-funcao?dataFinal=2026-03-31',
+    )
   })
   it('não acrescenta query vazia', async () => {
     responder({})
