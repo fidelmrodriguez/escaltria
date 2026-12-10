@@ -31,9 +31,11 @@ $env:DB_PASSWORD = 'SUA_SENHA_LOCAL'
 .\mvnw.cmd spring-boot:run
 ```
 
-Não versione credenciais. O Flyway aplica as migrações e o Hibernate valida o esquema. A validação completa em PostgreSQL real permanece prevista para a etapa de infraestrutura.
+Não versione credenciais. O Flyway aplica as migrações e o Hibernate valida o esquema. A conexão com PostgreSQL 17.12 e a migração V1 foram validadas no Neon. A API aceita a variável opcional `PORT` (padrão 8080).
 
 Para a demonstração em nuvem, siga o [guia PostgreSQL no Neon](../docs/neon.md).
+
+Para publicar a API, consulte o [guia de hospedagem](../docs/deploy-backend.md).
 
 ## Contratos HTTP
 

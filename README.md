@@ -47,7 +47,7 @@ Acesse http://localhost:5173 para a interface e http://localhost:8080/api-docs/i
 
 ## Banco de dados da demonstração
 
-O PostgreSQL em nuvem será configurado conforme o [guia Neon](docs/neon.md), sem necessidade de instalar o banco localmente.
+O PostgreSQL em nuvem foi configurado conforme o [guia Neon](docs/neon.md), sem necessidade de instalar o banco localmente. A conexão e a migração V1 foram validadas no PostgreSQL 17.12.
 
 ## Desenvolvimento local
 
@@ -68,4 +68,4 @@ Para executar a interface de cadastro de integrantes, escalações e consultas, 
 
 Consulte o [índice de documentação](docs/README.md) para conhecer as decisões de negócio, persistência e contratos HTTP. Os sete métodos obrigatórios preservam as assinaturas propostas e processam os dados em Java, sem agregações SQL.
 
-O backend foi validado com 142 testes após a reorganização. O frontend foi validado com 50 testes, lint, formatação e build. A validação com PostgreSQL real, a validação do Compose, a CI e a publicação ainda serão concluídas. Não há URL pública de demonstração nesta etapa.
+O backend foi validado com 142 testes após a reorganização. O frontend foi validado com 50 testes, lint, formatação e build. A conexão com PostgreSQL real e a migração V1 foram validadas; cadastros e consultas foram exercitados manualmente pela interface. A validação de persistência após reinicialização, do Compose, da CI e da publicação permanece pendente. Consulte o [guia de publicação do backend](docs/deploy-backend.md). Não há URL pública de demonstração nesta etapa.
